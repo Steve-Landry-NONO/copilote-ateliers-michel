@@ -1,6 +1,6 @@
 # Manifeste — Stéphane
 
-**Rôle :** tech lead (socle, coque de l'interface, intégration, déploiement Vercel/Turso) · **Tickets :** #2, #8, #9, #12 · **PR :** #19, #21
+**Rôle :** tech lead (socle, coque de l'interface, intégration, déploiement Vercel/Turso) · **Tickets :** #2, #7 (repris à la place de Ludovic), #8, #9, #12 · **PR :** #19, #21, #25, #26, #29
 
 ## Ce que j'ai fait
 - **Prototype d'origine :** [`ateliers-michel-plateforme`](https://github.com/Killroy27/ateliers-michel-plateforme), retenu par le groupe comme base du projet et gelé au tag `gel-import` (commit `96d904d`).
@@ -13,8 +13,20 @@
   - `879dd7e` coque, styles V9 et composants partagés ;
   - `71af89e` Ma journée, listes et fiches contact ;
   - `c7cf96c` agenda et relances.
-- **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données.
-- **Ticket #9, intégration et déploiement :** à faire à la date de rédaction (18/12/2026).
+- **Ticket #7, services métier et API**, repris à la place de Ludovic, bloqué par son environnement ([PR #26](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/26), mergée le 18/12/2026) :
+  - `7568498` géocodage et temps de trajet ;
+  - `17e57e8` contacts, dossiers et agenda des visites ;
+  - `a50ccdc` services du relevé aux relances ;
+  - `fcebfac` routes API et écran des prix fournisseurs ;
+  - `70c0c2e` jeu de démonstration fictif ;
+  - `0617e5d` tests d'intégration du parcours.
+- **Ticket #9, intégration** ([PR #29](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/29), mergée le 18/12/2026) :
+  - `f01c4bb` migrations Turso et préparation de la base au build ;
+  - `9b38a54` architecture, journal des décisions et conception ;
+  - `599526d` CI complète : tests, types, lint et build ;
+  - `f9d4898` tests de la CI à l'heure de Paris.
+- **Déploiement :** application en ligne depuis `main` le 18/12/2026, sur <https://ateliers-michel.vercel.app>.
+- **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données ([PR #25](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/25), mergée le 18/12/2026).
 
 ## La décision que je défends
 <à rédiger par Stéphane>
@@ -27,7 +39,7 @@
 
 ## Mon usage de l'IA
 - **Outil :** Claude Code.
-- **Pour quoi faire :** import des lots #2 et #8 (commits et PR), rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
+- **Pour quoi faire :** import des lots #2, #7, #8 et #9 (commits et PR), mise en place de la CI complète, déploiement, rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
 - **Ce que j'ai vérifié moi-même :** <à rédiger par Stéphane>
 
 ### Mon manifesto d’usage de l’intelligence artificielle
