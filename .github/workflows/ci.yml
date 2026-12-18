@@ -17,6 +17,9 @@ jobs:
   tests-unitaires:
     name: Tests unitaires
     runs-on: ubuntu-latest
+    env:
+      # L'atelier travaille à l'heure de Paris ; l'application s'y aligne au démarrage, pas les tests.
+      TZ: Europe/Paris
     defaults:
       run:
         working-directory: plateforme
