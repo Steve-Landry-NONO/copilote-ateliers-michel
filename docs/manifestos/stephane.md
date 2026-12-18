@@ -1,6 +1,6 @@
 # Manifeste — Stéphane
 
-**Rôle :** tech lead (socle, coque de l'interface, intégration, déploiement Vercel/Turso) · **Tickets :** #2, #8, #9, #12 · **PR :** #19, #21
+**Rôle :** tech lead (socle, coque de l'interface, intégration, déploiement Vercel/Turso) · **Tickets :** #2, #7 (repris à la place de Ludovic), #8, #9, #12 · **PR :** #19, #21, #25, #26, #29
 
 ## Ce que j'ai fait
 - **Prototype d'origine :** [`ateliers-michel-plateforme`](https://github.com/Killroy27/ateliers-michel-plateforme), retenu par le groupe comme base du projet et gelé au tag `gel-import` (commit `96d904d`).
@@ -13,22 +13,41 @@
   - `879dd7e` coque, styles V9 et composants partagés ;
   - `71af89e` Ma journée, listes et fiches contact ;
   - `c7cf96c` agenda et relances.
-- **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données.
-- **Ticket #9, intégration et déploiement :** à faire à la date de rédaction (18/12/2026).
+- **Ticket #7, services métier et API**, repris à la place de Ludovic, bloqué par son environnement ([PR #26](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/26), mergée le 18/12/2026) :
+  - `7568498` géocodage et temps de trajet ;
+  - `17e57e8` contacts, dossiers et agenda des visites ;
+  - `a50ccdc` services du relevé aux relances ;
+  - `fcebfac` routes API et écran des prix fournisseurs ;
+  - `70c0c2e` jeu de démonstration fictif ;
+  - `0617e5d` tests d'intégration du parcours.
+- **Ticket #9, intégration** ([PR #29](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/29), mergée le 18/12/2026) :
+  - `f01c4bb` migrations Turso et préparation de la base au build ;
+  - `9b38a54` architecture, journal des décisions et conception ;
+  - `599526d` CI complète : tests, types, lint et build ;
+  - `f9d4898` tests de la CI à l'heure de Paris.
+- **Déploiement :** application en ligne depuis `main` le 18/12/2026, sur <https://ateliers-michel.vercel.app>.
+- **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données ([PR #25](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/25), mergée le 18/12/2026).
 
 ## La décision que je défends
-<à rédiger par Stéphane>
+**L'IA ne calcule aucun prix de devis.** Elle lit les notes et propose des ouvrages ; les prix sont calculés par un moteur testé, et le commercial valide avant tout envoi.
+
+- **Pourquoi :** l'IA doit amplifier les compétences de Bruno, pas décider à sa place. Un devis engage l'atelier : son prix doit pouvoir être vérifié et expliqué.
+- **Ce qu'elle coûte :** un moteur de calcul à écrire et à tester, et un temps de contrôle humain à chaque étape.
 
 ## Ce que j'ai appris
-<à rédiger par Stéphane>
+- **Architecture :** l'emplacement compte autant que le code. Avec le serveur et la base dans la même région, une page est passée de 1,5 à 2 s à environ 0,3 s ([architecture](../livrables/architecture.md)).
+- **Mise en production :** un test qui passe sur mon ordinateur peut échouer ailleurs. Deux tests de dates échouaient sur GitHub, qui tourne en UTC et non à l'heure de Paris.
+- **Méthode :** à six, des tickets, des branches séparées et des PR relues permettent d'avancer en parallèle. L'interface suit la maquette V9 de l'équipe CMO.
 
 ## Ce que je ferais autrement
-<à rédiger par Stéphane>
+- **Activer la CI complète dès le premier lot.** Nous l'avons activée à la fin, et elle a révélé tard le problème de fuseau et deux erreurs de lint.
+- **Garder plus de temps pour comprendre.** Je veux privilégier la compréhension durable à la productivité immédiate, même quand le délai est court.
 
 ## Mon usage de l'IA
 - **Outil :** Claude Code.
-- **Pour quoi faire :** import des lots #2 et #8 (commits et PR), rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
-- **Ce que j'ai vérifié moi-même :** <à rédiger par Stéphane>
+- **Pour quoi faire :** import des lots #2, #7, #8 et #9 (commits et PR), mise en place de la CI complète, déploiement, rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
+- **Rédaction de ce manifeste :** les rubriques ci-dessus ont été rédigées avec Claude Code, à partir de mon manifesto et de l'historique du projet.
+- **Ce que j'ai vérifié moi-même :** j'ai arbitré le traitement des deux erreurs de lint dans la CI. Je reste responsable de la vérification, de la qualité et de la pertinence des résultats obtenus.
 
 ### Mon manifesto d’usage de l’intelligence artificielle
 
