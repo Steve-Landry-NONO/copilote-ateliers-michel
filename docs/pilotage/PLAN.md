@@ -80,3 +80,7 @@ Chaque lot suit le chemin **ticket → branche → commits atomiques détaillés
 - **`docs/adr/`** : chaque choix comparé sur le coût, la robustesse et la pertinence, avec une section « En clair » et « Impact business ».
 - **Vidéo (10 min)** : métier 2 min · démo 4 min · choix techniques vulgarisés 2 min · chiffrage et impact 1 min 30 · limites 30 s (`docs/livrables/script-video.md`).
 - **Historique** : 17 tickets, une branche et une PR par lot, commits atomiques avec corps « Quoi / Pourquoi / Vérification », co-auteurs crédités.
+
+## Clôture du rendu — 18 décembre 2026
+
+La vidéo de soutenance (9 min 40 s) est disponible : [Google Drive](https://drive.google.com/file/d/1zDYaijQvO9x1LU9itZxo_KPgCegPvOb6/view?usp=drive_link). Les 17 tickets initiaux sont fermés pour motif terminé. Le [bilan de clôture](../livrables/cloture-rendu.md) réunit les liens de livraison et les preuves, ainsi que les étapes restantes de validation et de publication de la release. Le planning ci-dessus reste la trace du plan initial.

@@ -3,7 +3,7 @@
 
 Hackathon HETIC « AI Agents for Founders » · Mastère Data & IA (MD5) × CMO · équipe SIJM · 18 décembre 2026
 
-**[Ouvrir la démo](https://ateliers-michel.vercel.app/)** · **Vidéo :** à venir · **Notre client :** [Les Ateliers Michel](https://www.lesateliersmichel.fr/)
+**[Ouvrir la démo](https://ateliers-michel.vercel.app/)** · **[Voir la vidéo de soutenance (9 min 40 s)](https://drive.google.com/file/d/1zDYaijQvO9x1LU9itZxo_KPgCegPvOb6/view?usp=drive_link)** · **Notre client :** [Les Ateliers Michel](https://www.lesateliersmichel.fr/)
 
 [![CI](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/actions/workflows/ci.yml)
 
@@ -237,14 +237,14 @@ Nous avions deux prototypes. Nous avons gardé la [plateforme de Stéphane](http
 3. **Une relecture par Steve** et une CI verte avant chaque merge. Steve merge ses propres PR en administrateur.
 4. **Un merge commit**, jamais de squash, pour garder l'historique lisible.
 
-| Repère au 18/12/2026, 14 h, avant la PR de ce README | Valeur |
+| État de référence au 18/12/2026, avant la PR de clôture | Valeur |
 |---|---:|
-| Tickets fermés | 15 sur 17 |
-| Pull requests mergées | 14 |
-| Commits sur `main` (dont merges) | 62 (15) |
-| Tests automatisés réussis | 298 sur 298 |
+| Tickets fermés (terminés) | 17 sur 17 |
+| Pull requests mergées | 17 |
+| Commits sur `main` (dont merges) | 80 (18) |
+| Tests automatisés réussis | 298 sur 298 ([CI #42](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/actions/runs/50309544239)) |
 
-Commits par personne, merges compris (`git shortlog -sn`) : Steve 19, Stéphane 19, Harrold 9, Chantal 8, Maeva 7. Ce nombre mesure l'activité dans ce dépôt, pas la valeur du travail. Une partie du code a été écrite dans les dépôts d'origine, et ses auteurs sont crédités dans les commits.
+Repère historique avant la PR du README (18/12/2026, 14 h) — commits par personne, merges compris (`git shortlog -sn`) : Steve 19, Stéphane 19, Harrold 9, Chantal 8, Maeva 7. Ce nombre mesure l'activité dans ce dépôt, pas la valeur du travail. Une partie du code a été écrite dans les dépôts d'origine, et ses auteurs sont crédités dans les commits.
 
 La CI lance à chaque PR le contrôle anti-secrets, les tests, la vérification des types, le lint et la compilation. Deux règles de lint restent en avertissement sur du code importé.
 
@@ -279,7 +279,8 @@ La CI lance à chaque PR le contrôle anti-secrets, les tests, la vérification 
 | Le métier et les chiffres | [Dossier business](docs/business/dossier-business.md), [temps gagné](docs/livrables/time-saved-report.md) |
 | Le code de l'application | [`plateforme/`](plateforme/) |
 | Les décisions | [`docs/adr/`](docs/adr/), [journal](docs/livrables/decisions-techniques.md) |
-| La vidéo et la page projet | [Script de la vidéo](docs/livrables/script-video.md), [page projet en anglais](docs/livrables/project-page-en.md) |
+| La vidéo et la page projet | [Vidéo de soutenance](https://drive.google.com/file/d/1zDYaijQvO9x1LU9itZxo_KPgCegPvOb6/view?usp=drive_link), [conducteur et chapitres](docs/livrables/script-video.md), [page projet en anglais](docs/livrables/project-page-en.md) |
+| Clôture du rendu | [Bilan, preuves et dernières vérifications](docs/livrables/cloture-rendu.md) |
 | La suite du produit | [Backlog V2](docs/backlog-v2.md), [exploration Supabase](docs/exploration/prototype-supabase.md) |
 | Le pilotage du groupe | [`docs/pilotage/`](docs/pilotage/) |
 
