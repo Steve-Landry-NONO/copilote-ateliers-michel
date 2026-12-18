@@ -1,25 +1,90 @@
-# Script de la vidéo de démo (≤ 3 min)
+# Script de la vidéo (10 min)
 
-Avant de tourner :
-- relancer le serveur pour qu'il charge les clés ;
-- recharger les données de démo dans une base neuve ;
-- avoir sous la main la photo des notes du scénario 1, recopiées à la main ;
-- ne jamais filmer `.env.local` ni un terminal où une clé ou le mot de passe de démo apparaît ;
-- pour l'envoi réel, renseigner `MAIL_REDIRECTION` avec votre propre adresse : le devis arrive chez vous, jamais chez un client fictif.
+Démo tournée **depuis l'URL publique** : https://ateliers-michel.vercel.app/. Les intervenants sont une proposition, à ajuster entre nous.
 
-| Temps | Écran | Action | Voix off |
+| Partie | Durée | Qui parle | Phrase clé |
 |---|---|---|---|
-| 0:00 | Connexion | Cliquer le profil **Bruno**, saisir le mot de passe hors champ, « Se connecter » | « Bruno dirige les Ateliers Michel. Aujourd'hui, un devis lui prend environ 75 minutes. » |
-| 0:10 | Ma journée | Montrer les rendez-vous et les rappels, puis la visite de **Luc Pasquier** → « Ouvrir le relevé » | « Tout part de sa journée : visites, relances, prix en attente. » |
-| 0:20 | Relevé, étape 1 | Déposer la **photo des notes manuscrites** | « Le commercial photographie ses notes. Gemini les lit. » |
-| 0:35 | Relevé, ouvrages | Montrer les ouvrages lus, l'extrait qui justifie chacun et une **cote à vérifier**. Corriger la cote, confirmer chaque ligne. | « Point de contrôle 1 : l'IA ne devine jamais une cote, c'est l'humain qui confirme. » |
-| 0:55 | Relevé, contexte | Dépose totale, 3ᵉ étage sans ascenseur, trajet calculé | « Le trajet vient de la Base Adresse Nationale. » |
-| 1:10 | Fiche | Montrer l'alerte **« À vérifier »**. **Corriger les poseurs** (3), puis **Valider**. | « Point de contrôle 2 : le moteur calcule, sans IA, au centime près. Le commercial corrige et valide. » |
-| 1:35 | Options | Ajouter une option compatible | — |
-| 1:45 | Devis | Ouvrir le **PDF** : schémas cotés de chaque ouvrage, totaux, bon pour accord | « Un devis propre, prêt à envoyer. » |
-| 2:00 | Relire le message | Relire l'objet et le texte, puis **« Envoyer le devis »** (ou « Confirmer l'envoi simulé » sans SMTP) | « Point de contrôle 3 : rien ne part sans le commercial. » |
-| 2:15 | Relances | Montrer la carte d'un client à rappeler, puis **« Noter un appel »** | « Les relances sont planifiées toutes seules. » |
-| 2:35 | Performances | Passer de 7 à 30 jours ; montrer la transformation, le parcours commercial et le temps de création (≈ 27 min contre 75) | « Bruno pilote son équipe. » |
-| 2:50 | Fin | Revenir sur Ma journée | « De la note manuscrite au devis envoyé, en un seul outil. Données fictives, IA gratuite, l'humain décide. » |
+| 1. Le métier | 0:00 → 2:00 | Steve | « Un devis prend 75 minutes, et le client n'attend pas. » |
+| 2. La démo | 2:00 → 6:00 | Stéphane, puis Ludovic | « L'outil prépare, le commercial décide. » |
+| 3. Les choix techniques | 6:00 → 8:00 | Chantal, puis Harrold | « L'IA lit les notes, mais c'est une calculatrice testée qui fait les prix. » |
+| 4. Le chiffrage et l'impact | 8:00 → 9:30 | Maeva | « Notre scénario central libère 1 100 heures par an. » |
+| 5. Limites et suite | 9:30 → 10:00 | Steve | « L'IA prépare, l'humain décide. » |
 
-À montrer en option, si le temps le permet : l'import d'un tarif Excel (Fournisseurs → Importer un tarif), avec ses lignes à cocher.
+## Avant de tourner
+
+- Vérifier que la démo s'ouvre et que la lecture par l'IA répond : le quota gratuit est partagé.
+- Recopier à la main les [notes du scénario 1](../../plateforme/docs/exemples/notes-scenario1.txt), puis les photographier.
+- Se connecter **avant** de lancer l'enregistrement. Ne jamais filmer un mot de passe, une clé ou `.env.local`.
+- Si l'envoi réel est activé, vérifier que les e-mails sont redirigés vers une adresse de l'équipe.
+- Faire un passage complet à blanc. Si l'IA ne répond pas, saisir les ouvrages à la main : c'est le mode de secours prévu.
+
+## 1. Le métier (2 min) — Steve
+
+| Temps | À l'écran | Ce qu'on dit |
+|---|---|---|
+| 0:00 | Titre, puis l'écran « Ma journée » | « Bruno dirige Les Ateliers Michel, une menuiserie du Maine-et-Loire. Nous sommes l'équipe SIJM. » |
+| 0:20 | Photo des notes manuscrites | « Tout commence par des notes prises chez le client. De retour au bureau, il faut chercher les prix, calculer la pose, la TVA et le trajet, puis rédiger. » |
+| 0:50 | Tableau « avant » du [rapport de temps gagné](time-saved-report.md) | « Nous estimons ce travail à 75 minutes par devis, pour environ 1 100 devis par an, avec ProDevis et trois tableurs. » |
+| 1:15 | Même écran | « Le client demande en moyenne trois devis. Celui qui répond tard perd souvent le chantier. » |
+| 1:35 | Maquette V9 | « Les CMO ont prouvé l'idée avec un prototype n8n. Pour que toute l'équipe de Bruno s'en serve chaque jour, il fallait un vrai produit : des comptes, un suivi et des calculs testés. » |
+
+**Phrase clé :** « Un devis prend 75 minutes, et le client n'attend pas. »
+
+## 2. La démo (4 min) — Stéphane, puis Ludovic
+
+Scénario 1 du [README](../../README.md#rejouer-les-scénarios), avec le compte de Bruno.
+
+| Temps | À l'écran | Action | Ce qu'on dit |
+|---|---|---|---|
+| 2:00 | Ma journée | Ouvrir la visite de **Luc Pasquier** | « Bruno voit ses visites, ses relances et les prix en attente. » |
+| 2:15 | Relevé | Déposer la photo des notes, lancer la lecture | « L'IA lit l'écriture et propose les ouvrages. » |
+| 2:45 | Ouvrages | Montrer une cote, la corriger, continuer | « **Contrôle 1 :** le commercial vérifie chaque cote. L'IA n'a donné aucun prix. » |
+| 3:15 | Logistique | Trois poseurs, accès difficile, trajet calculé | « Le temps de trajet réel entre dans le calcul. » |
+| 3:35 | Fiche | Montrer l'alerte 213 / 215 cm, puis valider | « **Contrôle 2 :** l'outil signale une cote hors standard. Le commercial corrige ou valide. » |
+| 4:10 | Devis | Faire défiler le PDF | « Le devis reprend la fiche, avec les schémas cotés et le bon pour accord. » |
+| 4:35 | Message | Relire, puis confirmer l'envoi | « **Contrôle 3 :** rien ne part sans ce clic. » |
+| 5:00 | Relances | Montrer un client à rappeler, « Noter un appel » | « La relance est programmée toute seule. » |
+| 5:30 | Performances | Passer de 7 à 30 jours | « Bruno suit les devis envoyés et signés. Ces chiffres sont fictifs. » |
+
+**Phrase clé :** « L'outil prépare, le commercial décide. »
+
+À ne pas faire : présenter le « temps moyen de création » de l'écran Performances comme une mesure. Il vient des données de démonstration.
+
+## 3. Les choix techniques, expliqués simplement (2 min) — Chantal, puis Harrold
+
+À l'écran : le schéma d'architecture du README, puis le tableau des ADR.
+
+| Décision | En clair |
+|---|---|
+| [ADR-0001](../adr/0001-methode-de-consolidation-des-deux-prototypes.md) · Une seule base | « Nous avions deux prototypes. Nous avons fini le plus avancé plutôt que d'en assembler deux le dernier jour. » |
+| [ADR-0002](../adr/0002-architecture.md) · Un seul site web | « Rien à installer, rien à synchroniser : tout tient dans un seul site. » |
+| [ADR-0003](../adr/0003-modeles-d-ia-et-garde-fous.md) · L'IA et ses limites | « L'IA lit les notes. Si elle se trompe ou tombe en panne, on corrige ou on saisit à la main. » |
+| [ADR-0004](../adr/0004-calcul-deterministe-et-generation-du-pdf.md) · Le calcul | « L'IA lit les notes, mais c'est une calculatrice testée qui fait les prix. » |
+| ADR-0005 · Trajet et e-mails | À compléter par Ludovic ([ticket #15](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/issues/15)) |
+| [ADR-0006](../adr/0006-authentification-et-integration-continue.md) · Accès et contrôles | « Chaque commercial ne voit que ses clients, et un robot vérifie chaque modification du logiciel. » |
+
+**Phrase clé :** « L'IA lit les notes, mais c'est une calculatrice testée qui fait les prix. »
+
+## 4. Le chiffrage et l'impact (1 min 30) — Maeva
+
+À l'écran : les tableaux du [dossier business](../business/dossier-business.md). Dire « hypothèse » ou « scénario » à chaque chiffre.
+
+| Sujet | Chiffre à montrer | Ce qu'on dit |
+|---|---|---|
+| Temps gagné | De 75 à 15 min, soit 1 100 h par an | « C'est notre scénario central, pour 1 100 devis. Dans le scénario prudent, le gain est de 350 heures. » |
+| Valeur | 49 500 € par an à 45 €/h | « C'est du temps rendu à l'équipe, pas un chiffre d'affaires garanti. » |
+| Coût | 0 €/mois d'abonnements en démo ; ≈ 25,63 $/mois en payant | « Avant surcoûts, taxes et autres services. » |
+| Comparaison | ProDevis START 75 € HT/mois, multi-utilisateurs 175 € HT/mois | « Ces tarifs sont anciens et à reconfirmer. Notre outil complète ProDevis, il ne le remplace pas. » |
+| Retour sur investissement | ≈ 0,25 mois, avec 50 €/mois et 1 000 € de mise en service | « C'est théorique : il faut que tout le temps libéré soit bien utilisé. » |
+
+**Phrase clé :** « Notre scénario central libère 1 100 heures par an. La prochaine étape est de le mesurer chez Bruno. »
+
+## 5. Limites et suite (30 s) — Steve
+
+À l'écran : le tableau des limites du README, puis « Ma journée ».
+
+- Toutes les données sont fictives, et ProDevis n'est pas connecté.
+- Le graphe de connaissances et le RAG restent des pistes pour la V2.
+- Le [backlog V2](../backlog-v2.md) prévoit l'export d'agenda, l'export vers ProDevis et la transcription locale des mémos.
+
+**Phrase clé :** « L'IA prépare, l'humain décide. »
