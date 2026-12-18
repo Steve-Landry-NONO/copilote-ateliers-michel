@@ -1,0 +1,34 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/scripts/check-secrets.mjs
+  tests-unitaires:
+    name: Tests unitaires
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plateforme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plateforme/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      # Périmètre volontairement réduit aux tests sans base de données pendant les imports.
+      # La suite complète (intégration, typecheck, lint, build) est activée en vague 3 (ticket #9).
+      - run: npx vitest run tests/money.test.ts tests/calcul tests/session.test.ts tests/trajet.test.ts tests/securite/notes.test.ts --passWithNoTests
