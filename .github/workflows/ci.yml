@@ -29,6 +29,14 @@ jobs:
           cache-dependency-path: plateforme/package-lock.json
       - run: npm ci
       - run: npx prisma generate
-      # Périmètre volontairement réduit aux tests sans base de données pendant les imports.
-      # La suite complète (intégration, typecheck, lint, build) est activée en vague 3 (ticket #9).
-      - run: npx vitest run tests/money.test.ts tests/calcul tests/session.test.ts tests/trajet.test.ts tests/securite/notes.test.ts --passWithNoTests
+      # Suite complète : tous les lots sont importés (ticket #9).
+      - run: npx vitest run
+      # Types de routes (PageProps, RouteContext) générés par Next.js, requis par tsc.
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      # Deux règles en avertissement : code importé à l'identique (coque.tsx, devis.tsx), à corriger après le rendu.
+      - run: >-
+          npm run lint --
+          --rule 'react/no-unescaped-entities: warn'
+          --rule 'react-hooks/set-state-in-effect: warn'
+      - run: npm run build
