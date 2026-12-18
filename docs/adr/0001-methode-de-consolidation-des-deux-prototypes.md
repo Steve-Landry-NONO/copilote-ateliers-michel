@@ -9,8 +9,8 @@ Bruno a besoin d'un seul outil, du relevé aux relances. L'équipe avait deux pr
 ## Options étudiées
 | Option | Coût (source, date) | Robustesse | Pertinence pour Bruno |
 |---|---|---|---|
-| **Retenue :** base de Stéphane + apports ciblés de Chantal | Démo : 0 $ (Vercel Hobby, Turso Free). Payant : 20 $/mois par siège (Vercel Pro) + 4,99 $/mois (Turso Developer, facturé à l'année) [1][2] | 35 fichiers de tests au tag `gel-import` ; 281 tests réussis selon le [registre][reg] | Parcours complet du relevé aux relances, [déjà en ligne][demo] |
-| Écartée : base de Chantal | Démo : 0 $ (Supabase Free, en pause après 1 semaine d'inactivité). Payant : 20 $/mois par siège (Vercel Pro) + dès 25 $/mois (Supabase Pro) [1][3] | 34 tests Vitest et 11 Playwright réussis en local ; Supabase et Vercel [non configurés][recette] | Bonnes idées (agenda ICS, export ProDevis simulé), mais [rôles et planification incomplets][limites] |
+| **Retenue :** base de Stéphane + apports ciblés de Chantal | Démo : 0 $ (Vercel Hobby, Turso Free). Payant : 20 $/mois par siège (Vercel Pro) + 4,99 $/mois (Turso Developer, facturé à l'année) [1][2] | 298 tests réussis sur 298 au tag `gel-import` ; choix tracés au [registre][reg] | Parcours complet du relevé aux relances, [déjà en ligne][demo] |
+| Écartée : base de Chantal | Démo : 0 $ (Supabase Free, en pause après 1 semaine d'inactivité). Payant : 20 $/mois par siège (Vercel Pro) + dès 25 $/mois (Supabase Pro) [1][3] | 53 tests unitaires réussis sur 53 au commit `014d98f` ; Supabase et Vercel [non configurés][recette] | Bonnes idées (agenda ICS, export ProDevis simulé), mais [rôles et planification incomplets][limites] |
 | Écartée : fusion des deux codes | Surtout du temps, non chiffré | Deux modèles de données à réconcilier, tests à refaire | Aucun gain visible pour Bruno avant 16 h |
 
 ## Décision
@@ -29,6 +29,7 @@ Nous avions deux prototypes. Nous avons gardé celui qui couvrait déjà tout le
 - Ce qui nous ferait changer d'avis : une vraie mise en production ([PostgreSQL envisagé][archi]).
 
 ## Preuves
+- Tests des deux prototypes relancés le 18/12/2026 (`npx vitest run`).
 - Copie exacte : `git diff --diff-filter=M --stat gel-import main -- plateforme` est vide le 18/12/2026.
 - Code : [`db.ts`](../../plateforme/src/lib/db.ts) (SQLite local ou Turso), [`check-secrets.mjs`](../../.github/scripts/check-secrets.mjs) et [exploration](../exploration/prototype-supabase.md) (apports de Chantal). PR d'import relues : #19 à #23.
 
