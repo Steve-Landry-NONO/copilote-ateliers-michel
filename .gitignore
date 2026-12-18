@@ -1,8 +1,17 @@
+# Documents sources (non publiés)
+*.pdf
+*.docx
+*.pptx
+Projets CMO5*.md
+# Node / Next
 node_modules/
-.env
-.env.*
-!*.env.example
-*.db
-.vercel/
 .next/
-.DS_Store
+out/
+# Secrets et données locales
+.env*.local
+.env
+*.db
+*.db-journal
+plateforme/storage/
+# Espace de suivi
+.superpowers/
