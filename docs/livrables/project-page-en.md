@@ -2,6 +2,10 @@
 
 **Team SIJM · HETIC "AI Agents for Founders" hackathon · Client: Bruno, Les Ateliers Michel (joinery, Angers, France)**
 
+**[Open the live demo](https://ateliers-michel.vercel.app/)** · **[Watch the final presentation video (French, 9 min 40 s)](https://drive.google.com/file/d/1zDYaijQvO9x1LU9itZxo_KPgCegPvOb6/view?usp=drive_link)**
+
+The video uses the team's original voice recordings, authentic application screenshots and animated visual cues; it is an illustrated walkthrough rather than a live recording. Captions are partial.
+
 ## The founder's problem
 Bruno's sales reps visit customers and take measurements by hand. Back at the office, they re-read their notes, look up references and prices in supplier price lists, work out installation time, travel and surcharges, retype everything into their quoting software, then email the quote. By the team's estimate, that is about **75 minutes per quote**. Follow-up calls live in paper notes and personal calendars.
 

@@ -1,4 +1,21 @@
-# Script de la vidéo (10 min)
+# Vidéo de soutenance — conducteur et chapitres
+
+**Version rendue :** [voir la vidéo sur Google Drive](https://drive.google.com/file/d/1zDYaijQvO9x1LU9itZxo_KPgCegPvOb6/view?usp=drive_link) · 9 min 40 s · MP4, 1080p.
+
+## Chapitres de la vidéo montée
+
+| Début | Intervenant | Sujet |
+|---|---|---|
+| 00:00 | Steve Landry NONO | Contexte métier |
+| 01:26 | Chantal CAMARA | IA et contrôle humain |
+| 02:42 | Steve Landry NONO | Parcours illustré : relevé, fiche, devis et relances |
+| 05:27 | Chantal CAMARA | Architecture, garde-fous et qualité |
+| 07:01 | Maëva QUENUM | Calcul déterministe et dossier business |
+| 08:48 | Steve Landry NONO | Limites et conclusion |
+
+Le montage utilise les voix originales de l'équipe, des captures authentiques de l'application et des repères animés. Les clics illustrent le parcours ; ce n'est pas une captation interactive en temps réel. Les sous-titres sont partiels. Les données restent fictives et les gains présentés sont des hypothèses à mesurer.
+
+## Conducteur initial (préparation du tournage, conservé pour mémoire)
 
 Démo à tourner **depuis l'URL publique** : https://ateliers-michel.vercel.app/. Les intervenants sont une proposition, à ajuster entre nous.
 

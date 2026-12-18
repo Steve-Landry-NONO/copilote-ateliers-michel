@@ -28,3 +28,9 @@ Ce sont des estimations faites à partir de la taille des invites et des répons
 ## IA utilisée pour construire le produit
 
 Le code, les tests et ces documents ont été écrits avec l'aide de **Claude (Anthropic) via Claude Code**, sous la direction de l'étudiant. L'étudiant a fixé les choix de conception (outil tout-en-un, application web sur mesure, offres gratuites, données fictives, points de contrôle humains). La relecture et les vérifications sont décrites dans le README : tests automatisés et parcours manuel.
+
+## IA utilisée pour préparer la vidéo de soutenance
+
+ChatGPT a assisté la préparation du conducteur, la transcription partielle, la sélection des prises audio, la mise en forme des sous-titres et le montage avec FFmpeg. Les voix de Steve, Chantal et Maëva sont leurs enregistrements originaux ; il n'y a pas de voix synthétique. Les interfaces sont des captures authentiques de l'application, avec des repères animés ajoutés au montage (pas une captation interactive). La vidéo reste à relire par l'équipe avant diffusion définitive.
+
+[Vidéo de soutenance](https://drive.google.com/file/d/1zDYaijQvO9x1LU9itZxo_KPgCegPvOb6/view?usp=drive_link) · [Conducteur et chapitres](script-video.md).
