@@ -162,6 +162,7 @@ git clone https://github.com/Steve-Landry-NONO/copilote-ateliers-michel.git
 cd copilote-ateliers-michel/plateforme
 npm install
 cp .env.example .env.local      # puis renseigner les valeurs ci-dessous
+npx prisma generate             # génère le client de base de données
 npx prisma migrate dev          # crée prisma/dev.db
 npx prisma db seed              # données fictives, aux dates du jour
 npm run dev                     # http://localhost:3000
