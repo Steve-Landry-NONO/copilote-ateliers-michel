@@ -29,18 +29,25 @@
 - **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données ([PR #25](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/25), mergée le 18/12/2026).
 
 ## La décision que je défends
-<à rédiger par Stéphane>
+**Aucun montant ne vient de l'IA.** Elle lit les notes et propose des ouvrages ; les prix sont calculés par un moteur testé, et le commercial valide avant tout envoi.
+
+- **Pourquoi :** l'IA doit amplifier les compétences de Bruno, pas décider à sa place. Un devis engage l'atelier : son prix doit pouvoir être vérifié et expliqué.
+- **Ce qu'elle coûte :** un moteur de calcul à écrire et à tester, et un temps de contrôle humain à chaque étape.
 
 ## Ce que j'ai appris
-<à rédiger par Stéphane>
+- **Architecture :** l'emplacement compte autant que le code. Avec le serveur et la base dans la même région, une page est passée de 1,5 à 2 s à environ 0,3 s ([architecture](../livrables/architecture.md)).
+- **Mise en production :** un test qui passe sur mon ordinateur peut échouer ailleurs. Deux tests de dates échouaient sur GitHub, qui tourne en UTC et non à l'heure de Paris.
+- **Méthode :** à six, des tickets, des branches séparées et des PR relues permettent d'avancer en parallèle. L'interface suit la maquette V9 de l'équipe CMO.
 
 ## Ce que je ferais autrement
-<à rédiger par Stéphane>
+- **Activer la CI complète dès le premier lot.** Nous l'avons activée à la fin, et elle a révélé tard le problème de fuseau et deux erreurs de lint.
+- **Garder plus de temps pour comprendre.** Je veux privilégier la compréhension durable à la productivité immédiate, même quand le délai est court.
 
 ## Mon usage de l'IA
 - **Outil :** Claude Code.
 - **Pour quoi faire :** import des lots #2, #7, #8 et #9 (commits et PR), mise en place de la CI complète, déploiement, rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
-- **Ce que j'ai vérifié moi-même :** <à rédiger par Stéphane>
+- **Rédaction de ce manifeste :** les rubriques ci-dessus ont été mises en forme avec Claude Code, à partir de mon manifesto et de l'historique du projet.
+- **Ce que j'ai vérifié moi-même :** j'ai arbitré le traitement des deux erreurs de lint dans la CI. Je reste responsable de la vérification, de la qualité et de la pertinence des résultats obtenus.
 
 ### Mon manifesto d’usage de l’intelligence artificielle
 
