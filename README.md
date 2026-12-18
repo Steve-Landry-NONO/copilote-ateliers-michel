@@ -177,7 +177,7 @@ Le fichier `.env.local` n'est jamais committé.
 | `GEMINI_API_KEY` | Clé Google AI Studio, offre gratuite : lecture des notes, photos et tarifs PDF |
 | `GROQ_API_KEY` | Clé Groq, offre gratuite : repli pour les tâches de texte |
 | `GEMINI_MODEL`, `GROQ_MODEL` | Modèles utilisés (valeurs par défaut dans `.env.example`) |
-| `SMTP_…`, `MAIL_…` | Facultatif. Sans elles, l'envoi des e-mails est simulé |
+| `SMTP_…`, `MAIL_…` | Facultatif. Sans configuration SMTP complète, l'envoi est simulé. Pour tout envoi réel en démo, configurer `MAIL_REDIRECTION` vers une boîte contrôlée par l'équipe |
 
 Sans clé d'IA, l'application reste utilisable : les ouvrages se saisissent à la main, et les tarifs Excel ou CSV s'importent par correspondance des noms de colonnes.
 
@@ -199,9 +199,9 @@ Les notes d'exemple sont fictives. Pour tester la lecture par l'IA, recopiez-les
 
 **Scénario 1 : Angers, 3 ouvrages, 3 poseurs** ([notes](plateforme/docs/exemples/notes-scenario1.txt))
 1. Se connecter avec le compte Bruno → Ma journée → visite de Luc Pasquier → « Ouvrir le relevé ».
-2. Déposer la photo des notes, puis vérifier les ouvrages et leurs cotes. Compléter le contexte : dépose totale, 3ᵉ étage sans ascenseur, accès difficile.
+2. Déposer la photo des notes, puis vérifier les ouvrages et leurs cotes. Compléter le contexte : dépose totale, 3ᵉ étage sans ascenseur, accès difficile. Dans « Logistique », calculer le trajet ; si BAN/OSRM ne répond pas, saisir la durée et les kilomètres manuellement avec des valeurs fictives de référence.
 3. Contrôler la fiche et ses alertes « À vérifier », corriger au besoin, puis valider.
-4. Relire le devis PDF, préparer le message, puis confirmer l'envoi (simulé si aucun SMTP n'est configuré).
+4. Relire le devis PDF, préparer le message, puis confirmer l'envoi : simulé sans SMTP, ou redirigé vers la boîte de l'équipe après vérification de la configuration de démo.
 5. Retrouver le dossier dans Relances à l'échéance, et ses chiffres dans Performances.
 
 Résultat attendu : **2 110,49 € HT / 2 226,57 € TTC** (TVA 5,5 %), avec le trajet de référence du test (22,35 min). Le total varie légèrement si le trajet change. Le cahier des charges annonçait 2 192,16 € HT ; l'écart vient des corrections E1 à E7 qu'il demandait, expliquées dans la [conception](docs/superpowers/specs/2026-12-18-plateforme-devis-menuiserie-design.md).
@@ -218,7 +218,7 @@ Cliquer sur « Nouveau relevé » et saisir le client fictif des notes, une fen�
 | **Maeva QUENUM** | Métier, calcul et business | Moteur de calcul, PDF, dossiers, dossier business, ADR-0004 · [#4][i4] [#14][i14] [#17][i17] | [#23][p23] [#24][p24] [#31][p31] |
 | **Chantal CAMARA** | IA et garde-fous | Relevé, import de tarifs, exploration Supabase, ADR-0003 · [#5][i5] [#13][i13] | [#20][p20] [#28][p28] |
 | **Harrold NWAGOUM WAMENE** | Sécurité et qualité | Authentification, accès, CI, ADR-0006 · [#3][i3] [#6][i6] [#16][i16] | [#18][p18] [#22][p22] [#30][p30] |
-| **Ludovic TUEKAM** | Parcours et API | Trajet, services du devis, API, ADR-0005 · [#7][i7] [#15][i15] | [#34][p34] |
+| **Ludovic TUEKAM** | Parcours et API | Lot parcours/API [#7][i7] attribué, exécuté par Stéphane ; ADR-0005 et manifeste [#15][i15] | [#34][p34] |
 
 Le code du lot #7 a été importé par Stéphane, son auteur d'origine, car l'environnement de Ludovic n'avait pas accès à GitHub ([explication](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/issues/7)).
 
