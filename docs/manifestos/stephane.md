@@ -1,0 +1,111 @@
+# Manifeste — Stéphane
+
+**Rôle :** tech lead (socle, coque de l'interface, intégration, déploiement Vercel/Turso) · **Tickets :** #2, #8, #9, #12 · **PR :** #19, #21
+
+## Ce que j'ai fait
+- **Prototype d'origine :** [`ateliers-michel-plateforme`](https://github.com/Killroy27/ateliers-michel-plateforme), retenu par le groupe comme base du projet et gelé au tag `gel-import` (commit `96d904d`).
+- **Ticket #2, socle technique** ([PR #19](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/19), mergée le 18/12/2026) :
+  - `6268393` configuration de Next.js, TypeScript, ESLint et Vitest ;
+  - `00ef833` schéma Prisma, migrations et référentiels ;
+  - `9cdbfb2` accès à la base, montants en centimes et fuseau de Paris ;
+  - `fb5da3a` README technique, consignes agents, polices, logos et notes d'exemple.
+- **Ticket #8, coque de l'interface** ([PR #21](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/21), mergée le 18/12/2026) :
+  - `879dd7e` coque, styles V9 et composants partagés ;
+  - `71af89e` Ma journée, listes et fiches contact ;
+  - `c7cf96c` agenda et relances.
+- **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données.
+- **Ticket #9, intégration et déploiement :** à faire à la date de rédaction (18/12/2026).
+
+## La décision que je défends
+<à rédiger par Stéphane>
+
+## Ce que j'ai appris
+<à rédiger par Stéphane>
+
+## Ce que je ferais autrement
+<à rédiger par Stéphane>
+
+## Mon usage de l'IA
+- **Outil :** Claude Code.
+- **Pour quoi faire :** import des lots #2 et #8 (commits et PR), rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
+- **Ce que j'ai vérifié moi-même :** <à rédiger par Stéphane>
+
+### Mon manifesto d’usage de l’intelligence artificielle
+
+> L’IA doit amplifier mes compétences, et non devenir la condition de leur existence.
+
+#### PRÉAMBULE
+
+Pour moi, l’intelligence artificielle est avant tout un moyen d’étendre mes capacités, et non de remplacer mon intelligence. Son utilisation doit me permettre de travailler plus efficacement, d’apprendre davantage et de concrétiser des projets plus ambitieux, sans pour autant perdre mon autonomie intellectuelle et technique. Je souhaite devenir un professionnel capable de travailler avec l’IA, mais également capable de travailler sans elle.
+
+#### 01 CE QUE JE FAIS AUJOURD’HUI
+
+Je suis étudiant en Data et Intelligence Artificielle à HETIC, avec un profil à la fois technique et entrepreneurial.
+
+En parallèle de mes études, je participe à des projets de développement d’applications, d’automatisation de processus métiers et de transformation digitale des entreprises. Je travaille notamment sur la conception de solutions technologiques répondant à des problématiques concrètes.
+
+Mes activités quotidiennes impliquent l’analyse des besoins, le développement informatique, la gestion de projet, la recherche de solutions techniques et l’utilisation d’outils d’intelligence artificielle.
+
+#### 02 CE QUE JE SOUHAITE DEVENIR
+
+- Dans 3 ans : devenir un ingénieur Data & IA autonome, capable de concevoir, de développer et de déployer des solutions technologiques fiables.
+- Dans 5 ans : évoluer vers un poste d’architecte de solutions IA ou de responsable technique, avec la capacité de piloter des projets complexes et d’encadrer une équipe.
+- Dans 10 ans : devenir un entrepreneur technologique accompli, capable de diriger une entreprise innovante et de développer des solutions ayant un impact concret sur la société, notamment en Afrique.
+
+Mon ambition n’est pas simplement de savoir utiliser les nouvelles technologies, mais de comprendre leur fonctionnement pour être capable de créer, d’innover et de prendre des décisions stratégiques.
+
+#### 03 MES DOMAINES DE COMPÉTENCES
+
+Grâce à ma formation et à mes expériences, j’ai acquis des compétences dans les domaines suivants :
+
+- Programmation informatique et logique algorithmique.
+- Analyse et manipulation de données.
+- Conception fonctionnelle de solutions numériques.
+- Analyse des besoins métiers.
+- Gestion et coordination de projets.
+- Intégration d’API et automatisation de processus.
+- Utilisation des outils d’IA générative.
+
+Dans ces domaines, je souhaite conserver une pratique régulière afin de maintenir mes acquis et de rester capable d’évaluer la pertinence des réponses produites par une IA.
+
+#### 04 MES DOMAINES D’APPRENTISSAGE
+
+Je dois encore approfondir certaines compétences essentielles à mon évolution professionnelle :
+
+- Mathématiques et statistiques appliquées à l’IA.
+- Machine Learning et Deep Learning.
+- Architecture logicielle et systèmes complexes.
+- Data Engineering et MLOps.
+- Cybersécurité et gouvernance des données.
+- Architecture et évaluation des systèmes multi-agents.
+
+Dans ces domaines, je souhaite utiliser l’IA comme un accompagnateur pédagogique. Elle pourra m’expliquer des concepts, me proposer des exercices, analyser mes erreurs et orienter mes recherches, sans systématiquement me fournir la solution finale.
+
+#### 05 CE QUE JE DÉLÈGUE À L’IA
+
+Je considère qu’il est pertinent de déléguer certaines tâches répétitives ou secondaires qui ne constituent pas le cœur des compétences que je souhaite développer.
+
+- Mise en forme de documents : exécution.
+- Reformulation et correction : assistance.
+- Synthèse de documents : assistance.
+- Documentation technique : assistance.
+- Génération de tests : assistance sous supervision.
+- Tâches administratives répétitives : automatisation.
+- Conception et décisions : regard critique, sans substitution.
+- Apprentissage : accompagnement pédagogique.
+
+Je reste responsable de la vérification, de la qualité et de la pertinence des résultats obtenus.
+
+#### 06 MES ENGAGEMENTS PERSONNELS
+
+- Réfléchir par moi-même avant de solliciter une IA.
+- Ne pas utiliser une solution technique sans en comprendre le fonctionnement.
+- Entretenir régulièrement mes compétences fondamentales.
+- Vérifier les informations et les résultats générés.
+- Respecter la confidentialité des données.
+- Être transparent sur mon utilisation de l’intelligence artificielle.
+- Privilégier la compréhension durable à la productivité immédiate.
+
+#### CONCLUSION
+
+Je ne souhaite pas devenir un professionnel performant uniquement lorsqu’il est accompagné d’une intelligence artificielle. Je souhaite construire une expertise personnelle suffisamment solide pour que l’IA devienne un véritable levier de performance. La rapidité d’exécution ne doit jamais se faire au détriment de la compréhension. Mon objectif est de trouver un équilibre entre autonomie, apprentissage et efficacité professionnelle.
