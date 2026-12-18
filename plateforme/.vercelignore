@@ -1,0 +1,9 @@
+# Jamais envoyés à Vercel : secrets, bases locales, fichiers déposés, artefacts.
+.env*
+!.env.example
+*.db
+*.db-journal
+storage/
+node_modules/
+.next/
+tsconfig.tsbuildinfo

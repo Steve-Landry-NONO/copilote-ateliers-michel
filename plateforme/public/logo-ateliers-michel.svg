@@ -1,0 +1,8 @@
+<svg width="300" height="119" viewBox="0 0 300 119" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ateliers Michel">
+  <path d="M36.4 29.8L11.4 74.2H34.6L53.1 41.3V0L36.4 29.8Z" fill="#222221"/>
+  <path d="M29 84.2L23.2 94.5H0L5.8 84.2H29Z" fill="#F27C00"/>
+  <path d="M53.1 74.2V118.6L34.6 74.2H53.1Z" fill="#222221"/>
+  <path d="M53.1 41.3V118.6H76.4V0L53.1 41.3Z" fill="#F27C00"/>
+  <text x="96" y="91" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="400" fill="#222221" letter-spacing="1">ATELIERS</text>
+  <text x="96" y="118" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#F27C00" letter-spacing="9">MICHEL</text>
+</svg>

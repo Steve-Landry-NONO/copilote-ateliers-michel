@@ -1,0 +1,271 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Atelier {
+  id                String  @id
+  raisonSociale     String
+  adresse           String
+  lonDepart         Float
+  latDepart         Float
+  siret             String
+  rcs               String
+  tvaIntra          String
+  rge               String
+  assureurDecennale String
+  mediateur         String
+  email             String
+  telephone         String
+}
+
+model Parametres {
+  atelierId                          String    @id
+  tauxHoraireCents                   Int
+  heuresParJour                      Float
+  poseursParDefaut                   Int
+  seuilTrajetMin                     Float
+  coutKmCents                        Int
+  forfaitDeplacementPoseurJourCents  Int
+  repasParHeureCents                 Int
+  energiePct                         Float
+  majAccesPct                        Float
+  majCentrePct                       Float
+  majDeposePct                       Float
+  acomptePct                         Float
+  validiteJours                      Int
+  relanceJours                       String
+  equipementNacelleCents             Int
+  equipementEchafaudageCents         Int
+  habillageMlCents                   Int       @default(1800)
+  placesVehicule                     Int       @default(2)
+  grueCents                          Int       @default(140000)
+  plafondMajorationPct               Float     @default(30)
+  surMesurePct                       Float     @default(15)
+  seuilRevisionHtCents               Int       @default(15000)
+  seuilRevisionPct                   Float     @default(5)
+  revisionMois                       Int       @default(6)
+  modifiePar                         String?
+  modifieLe                          DateTime?
+}
+
+model Utilisateur {
+  id          String @id
+  atelierId   String
+  prenom      String
+  nom         String
+  role        String
+  description String
+  email       String
+  telephone   String
+  /// Empreinte scrypt du mot de passe (« scrypt$N$sel$empreinte »). Null : connexion impossible.
+  motDePasseHash   String?
+  actif            Boolean   @default(true)
+  /// Incrémentée pour révoquer toutes les sessions ouvertes (changement de mot de passe, désactivation).
+  versionSession   Int       @default(0)
+  derniereConnexion DateTime?
+}
+
+model Fournisseur {
+  id          String    @id @default(cuid())
+  atelierId   String
+  nom         String
+  accordActif Boolean
+  remisePct   Float
+  finAccord   DateTime?
+  note        String?
+  email       String?
+}
+
+model PreferenceFournisseur {
+  id            String @id @default(cuid())
+  atelierId     String
+  famille       String
+  fournisseurId String
+  rang          Int
+}
+
+model Gamme {
+  id                String  @id @default(cuid())
+  atelierId         String
+  ref               String
+  categorie         String
+  famille           String
+  designation       String
+  fournisseurId     String
+  prixAchatM2Cents  Int
+  prixAchatMinCents Int
+  coefMarge         Float
+  tempsPoseH        Float
+  tauxHoraireCents  Int?
+  uw                Float?
+  sw                Float?
+  deltaR            Float?
+  largeurStdCm      Float
+  hauteurStdCm      Float
+  prixAConfirmer    Boolean @default(false)
+  source            String
+  actif             Boolean @default(true)
+
+  @@unique([atelierId, ref])
+}
+
+model Option {
+  id              String @id @default(cuid())
+  atelierId       String
+  type            String
+  libelle         String
+  supplementCents Int
+  compatible      String
+  ameliorUw       Float?
+}
+
+model RegleTva {
+  id        String @id @default(cuid())
+  atelierId String
+  code      String
+  libelle   String
+  mention   String
+  source    String
+}
+
+model Contact {
+  id            String   @id @default(cuid())
+  atelierId     String
+  prenom        String
+  nom           String
+  telephone     String
+  email         String
+  adresse       String
+  ville         String
+  responsableId String
+  origine       String   @default("Site internet")
+  sansSuite     Boolean  @default(false)
+  creeLe        DateTime @default(now())
+}
+
+model Visite {
+  id        String   @id @default(cuid())
+  atelierId String
+  contactId String
+  debut     DateTime
+  type      String
+  titre     String
+  famille   String?
+  quantite  Int?
+}
+
+model Releve {
+  id        String   @id @default(cuid())
+  atelierId String
+  contactId String
+  visiteId  String?
+  auteurId  String
+  statut    String
+  contexte  Json
+  notes     String   @default("")
+  photos    Json
+  memo      String?
+  analyse   Json?
+  creeLe    DateTime @default(now())
+  majLe     DateTime @updatedAt
+}
+
+model Ouvrage {
+  id          String  @id @default(cuid())
+  releveId    String
+  ordre       Int
+  gammeRef    String?
+  designation String
+  quantite    Int?
+  largeurCm   Float?
+  hauteurCm   Float?
+  optionsIds  String  @default("")
+  lectureIa   Json?
+  confirme    Boolean @default(false)
+  details     Json?
+}
+
+model Fiche {
+  id          String    @id @default(cuid())
+  releveId    String
+  version     Int
+  entree      Json
+  resultat    Json
+  decision    String
+  commentaire String?
+  creeLe      DateTime  @default(now())
+  decideLe    DateTime?
+}
+
+model Devis {
+  id               String    @id @default(cuid())
+  atelierId        String
+  numero           String    @unique
+  contactId        String
+  ficheId          String?   @unique
+  responsableId    String
+  statut           String
+  totalHtCents     Int
+  totalTtcCents    Int
+  tauxTvaPrincipal Float     @default(0.1)
+  pdfPath          String?
+  emailBrouillon   String?
+  creeLe           DateTime  @default(now())
+  envoyeLe         DateTime?
+  prochaineRelance DateTime?
+  nbRelances       Int       @default(0)
+  clotureLe        DateTime?
+  version          Int       @default(1)
+  motifRefus       String?
+  poseLe           DateTime?
+}
+
+model Appel {
+  id       String   @id @default(cuid())
+  devisId  String
+  date     DateTime
+  resultat String
+  note     String?
+  auteurId String
+}
+
+model DemandePrix {
+  id                String    @id @default(cuid())
+  atelierId         String
+  devisId           String
+  fournisseurId     String
+  gammeRef          String
+  designation       String
+  demandeLe         DateTime
+  delaiJours        Int
+  statut            String
+  prixConfirmeCents Int?
+  relances          Int       @default(0)
+  confirmeLe        DateTime?
+}
+
+model Transfert {
+  id         String   @id @default(cuid())
+  atelierId  String
+  deUserId   String
+  versUserId String
+  debut      DateTime
+  fin        DateTime
+  creeLe     DateTime @default(now())
+  definitif     Boolean   @default(false)
+  contactIds    String?
+  parUserId     String?
+  interrompuLe  DateTime?
+  interrompuPar String?
+}
+
+model CacheIa {
+  cle     String   @id
+  reponse Json
+  creeLe  DateTime @default(now())
+}

@@ -1,0 +1,293 @@
+{
+ "gammes": [
+  {
+   "ref": "KL-FEN-ALU-01",
+   "categorieSource": "Fenêtres Alu",
+   "fournisseur": "K-Line",
+   "designation": "Fenêtre 2 vantaux ouvrant caché KL-AIR",
+   "largeurStdCm": 115,
+   "hauteurStdCm": 100,
+   "prixAchatHt": 420.0,
+   "coefMarge": 1.45,
+   "tempsPoseH": 2.5,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.3,
+   "source": "Tarif K-Line 2025 p.42"
+  },
+  {
+   "ref": "KL-BAIE-ALU-02",
+   "categorieSource": "Baies Vitrées",
+   "fournisseur": "K-Line",
+   "designation": "Baie coulissante 2 vantaux alu à rupture thermique",
+   "largeurStdCm": 210,
+   "hauteurStdCm": 215,
+   "prixAchatHt": 980.0,
+   "coefMarge": 1.5,
+   "tempsPoseH": 4.5,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.4,
+   "source": "Tarif K-Line 2025 p.78"
+  },
+  {
+   "ref": "KL-PORTE-ALU-03",
+   "categorieSource": "Portes d'entrée",
+   "fournisseur": "K-Line",
+   "designation": "Porte d'entrée monobloc alu 72mm modèle Graphik",
+   "largeurStdCm": 90,
+   "hauteurStdCm": 215,
+   "prixAchatHt": 1450.0,
+   "coefMarge": 1.4,
+   "tempsPoseH": 4.0,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.1,
+   "source": "Tarif K-Line Collection Portes p.15"
+  },
+  {
+   "ref": "PVC-FEN-CONF-04",
+   "categorieSource": "Fenêtres PVC",
+   "fournisseur": "Deceuninck",
+   "designation": "Fenêtre PVC 2 vantaux profil Elegant ThermoFibra",
+   "largeurStdCm": 125,
+   "hauteurStdCm": 120,
+   "prixAchatHt": 290.0,
+   "coefMarge": 1.5,
+   "tempsPoseH": 2.0,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.15,
+   "source": "Catalogue Deceuninck Pro 2025"
+  },
+  {
+   "ref": "PVC-PORTE-FEN-05",
+   "categorieSource": "Fenêtres PVC",
+   "fournisseur": "Deceuninck",
+   "designation": "Porte-fenêtre PVC 2 vantaux avec soubassement",
+   "largeurStdCm": 120,
+   "hauteurStdCm": 215,
+   "prixAchatHt": 480.0,
+   "coefMarge": 1.48,
+   "tempsPoseH": 3.0,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.2,
+   "source": "Catalogue Deceuninck Pro 2025"
+  },
+  {
+   "ref": "BOIS-FEN-CHENE-06",
+   "categorieSource": "Fenêtres Bois",
+   "fournisseur": "Atelier Michel (Fabrication)",
+   "designation": "Fenêtre bois Chêne de France à l'ancienne gueule-de-loup",
+   "largeurStdCm": 135,
+   "hauteurStdCm": 100,
+   "prixAchatHt": 720.0,
+   "coefMarge": 1.6,
+   "tempsPoseH": 3.5,
+   "tauxHoraireHt": 60.0,
+   "coefThermique": 1.3,
+   "source": "Fiche Atelier Fabrication Interne 2025"
+  },
+  {
+   "ref": "BOIS-PORTE-MASSIF-07",
+   "categorieSource": "Portes d'entrée",
+   "fournisseur": "Atelier Michel (Fabrication)",
+   "designation": "Porte d'entrée Chêne massif fermette isolée RGE",
+   "largeurStdCm": 90,
+   "hauteurStdCm": 215,
+   "prixAchatHt": 1680.0,
+   "coefMarge": 1.55,
+   "tempsPoseH": 5.0,
+   "tauxHoraireHt": 60.0,
+   "coefThermique": 1.25,
+   "source": "Fiche Atelier Fabrication Interne 2025"
+  },
+  {
+   "ref": "VR-SOLAIRE-BUB-08",
+   "categorieSource": "Volets Roulants",
+   "fournisseur": "Bubendorff",
+   "designation": "Volet roulant solaire ID4 autonome alu extrudé",
+   "largeurStdCm": 120,
+   "hauteurStdCm": 120,
+   "prixAchatHt": 360.0,
+   "coefMarge": 1.45,
+   "tempsPoseH": 1.5,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 0.22,
+   "source": "Tarif Bubendorff Solaire 2025"
+  },
+  {
+   "ref": "VR-ELEC-SOMFY-09",
+   "categorieSource": "Volets Roulants",
+   "fournisseur": "Somfy / Bubendorff",
+   "designation": "Volet roulant motorisé radio io caisson bloc-baie",
+   "largeurStdCm": 210,
+   "hauteurStdCm": 215,
+   "prixAchatHt": 490.0,
+   "coefMarge": 1.45,
+   "tempsPoseH": 2.0,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 0.25,
+   "source": "Tarif Motorisation Io 2025"
+  },
+  {
+   "ref": "AGENC-DRESSING-10",
+   "categorieSource": "Agencement sur mesure",
+   "fournisseur": "Atelier Michel (Fabrication)",
+   "designation": "Dressing sur mesure mélaminé Egger 19mm avec penderie",
+   "largeurStdCm": 250,
+   "hauteurStdCm": 200,
+   "prixAchatHt": 1250.0,
+   "coefMarge": 1.65,
+   "tempsPoseH": 7.0,
+   "tauxHoraireHt": 60.0,
+   "coefThermique": null,
+   "source": "Barème Agencement Interne 2025"
+  },
+  {
+   "ref": "AGENC-BIBLIO-12",
+   "categorieSource": "Agencement sur mesure",
+   "fournisseur": "Atelier Michel (Fabrication)",
+   "designation": "Bibliothèque murale sur mesure chêne plaqué et LED intégrées",
+   "largeurStdCm": 260,
+   "hauteurStdCm": 300,
+   "prixAchatHt": 1850.0,
+   "coefMarge": 1.65,
+   "tempsPoseH": 8.5,
+   "tauxHoraireHt": 60.0,
+   "coefThermique": null,
+   "source": "Barème Agencement Interne 2025"
+  },
+  {
+   "ref": "BOIS-FEN-MELEZE-13",
+   "categorieSource": "Fenêtres Bois",
+   "fournisseur": "Millet Portes & Fenêtres",
+   "designation": "Fenêtre bois Mélèze ouvrant 68mm double vitrage gaz argon",
+   "largeurStdCm": 145,
+   "hauteurStdCm": 110,
+   "prixAchatHt": 610.0,
+   "coefMarge": 1.48,
+   "tempsPoseH": 3.0,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.25,
+   "source": "Tarif Millet Bois 2025"
+  },
+  {
+   "ref": "KL-BAIE-GALAND-14",
+   "categorieSource": "Baies Vitrées",
+   "fournisseur": "K-Line",
+   "designation": "Baie alu à galandage 1 vantail KL-AIR (refoulement cloison)",
+   "largeurStdCm": 150,
+   "hauteurStdCm": 215,
+   "prixAchatHt": 1120.0,
+   "coefMarge": 1.5,
+   "tempsPoseH": 5.0,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.4,
+   "source": "Tarif K-Line Galandage 2025"
+  },
+  {
+   "ref": "PVC-OSCILLO-015",
+   "categorieSource": "Fenêtres PVC",
+   "fournisseur": "Deceuninck",
+   "designation": "Fenêtre 1 vantail oscillo-battant PVC profil ThermoFibra",
+   "largeurStdCm": 95,
+   "hauteurStdCm": 80,
+   "prixAchatHt": 210.0,
+   "coefMarge": 1.52,
+   "tempsPoseH": 1.8,
+   "tauxHoraireHt": 55.0,
+   "coefThermique": 1.15,
+   "source": "Catalogue Deceuninck Pro 2025"
+  }
+ ],
+ "accords": [
+  {
+   "nom": "K-Line",
+   "accordActif": true,
+   "remisePct": 8.0,
+   "finAccord": "2026-12-31",
+   "note": "DONNÉES DE DÉMO — à remplacer par les vrais accords de Bruno"
+  },
+  {
+   "nom": "Deceuninck",
+   "accordActif": true,
+   "remisePct": 5.0,
+   "finAccord": "2026-12-31",
+   "note": "DONNÉES DE DÉMO — à remplacer par les vrais accords de Bruno"
+  },
+  {
+   "nom": "Bubendorff",
+   "accordActif": true,
+   "remisePct": 6.0,
+   "finAccord": "2026-12-31",
+   "note": "DONNÉES DE DÉMO — à remplacer par les vrais accords de Bruno"
+  },
+  {
+   "nom": "Somfy / Bubendorff",
+   "accordActif": true,
+   "remisePct": 6.0,
+   "finAccord": "2026-12-31",
+   "note": "DONNÉES DE DÉMO — à remplacer par les vrais accords de Bruno"
+  },
+  {
+   "nom": "Millet Portes & Fenêtres",
+   "accordActif": false,
+   "remisePct": 0.0,
+   "finAccord": "2026-06-30",
+   "note": "DONNÉES DE DÉMO — accord expiré, sert à montrer l'alerte hors accord"
+  }
+ ],
+ "regles": [
+  {
+   "code": "RGE-FEN-01",
+   "libelle": "Eligibilité RGE Fenêtres",
+   "mention": "Fourniture et pose de fenêtres certifiées RGE - Uw <= 1.3 W/m²K, Sw >= 0.3 - TVA 5,5% art. 278-0 bis A du CGI",
+   "source": "CGI Art. 278-0 bis A / CITE-MaPrimeRénov 2026"
+  },
+  {
+   "code": "RGE-BAIE-02",
+   "libelle": "Eligibilité RGE Baies Coulissantes",
+   "mention": "Pose de baies vitrées performantes Uw <= 1.4 W/m²K - Eligible MaPrimeRénov & CEE - Qualification RGE Qualibat 3511",
+   "source": "Arrêté du 17 novembre 2020 modifié 2026"
+  },
+  {
+   "code": "RGE-PORTE-03",
+   "libelle": "Eligibilité RGE Portes d'Entrée",
+   "mention": "Bloc porte d'entrée isolant Ud <= 1.4 W/m²K - TVA réduite 5,5% - Entreprise titulaire RGE",
+   "source": "CGI Art. 278-0 bis A"
+  },
+  {
+   "code": "RGE-VOLET-04",
+   "libelle": "Eligibilité Volets Isolants",
+   "mention": "Volets roulants isolants Delta R > 0.22 m²K/W - TVA 5,5% - Conforme réglementation thermique",
+   "source": "CGI Annexe 4 Art. 18 bis"
+  },
+  {
+   "code": "TVA-RENO-STD-05",
+   "libelle": "TVA Rénovation Non-RGE",
+   "mention": "Travaux d'amélioration de l'habitat achevé depuis plus de 2 ans - TVA intermédiaire à 10% selon art. 279-0 bis du CGI",
+   "source": "CGI Art. 279-0 bis"
+  },
+  {
+   "code": "TVA-NEUF-AGENC-06",
+   "libelle": "TVA Taux Normal 20%",
+   "mention": "Prestation d'agencement intérieur sur mesure / travaux neufs - TVA au taux normal de 20%",
+   "source": "CGI Art. 256 et 278"
+  },
+  {
+   "code": "MAJ-CHNT-DEPOSE-07",
+   "libelle": "Majoration Dépose Totale",
+   "mention": "Dépose complète de l'ancien dormant y compris raccords d'étanchéité et finitions périphériques (+25% temps MO)",
+   "source": "DTU 36.5 Mise en œuvre des fenêtres"
+  },
+  {
+   "code": "MAJ-CHNT-ACCES-08",
+   "libelle": "Majoration Étage sans Ascenseur",
+   "mention": "Supplément logistique et manutention étage élevé sans ascenseur (+15% temps MO)",
+   "source": "Conditions Générales FFB / CAPEB"
+  },
+  {
+   "code": "MAJ-CHNT-CENTRE-09",
+   "libelle": "Majoration Accès Hyper-Centre",
+   "mention": "Forfait contraintes d'accès centre-ville et autorisation de voirie (+10% temps MO)",
+   "source": "Réglementation Voirie & Charte ABF"
+  }
+ ]
+}
