@@ -29,7 +29,7 @@
 - **Ticket #12 :** [ADR-0002](../adr/0002-architecture.md), architecture, hébergement et base de données ([PR #25](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/25), mergée le 18/12/2026).
 
 ## La décision que je défends
-**Aucun montant ne vient de l'IA.** Elle lit les notes et propose des ouvrages ; les prix sont calculés par un moteur testé, et le commercial valide avant tout envoi.
+**L'IA ne calcule aucun prix de devis.** Elle lit les notes et propose des ouvrages ; les prix sont calculés par un moteur testé, et le commercial valide avant tout envoi.
 
 - **Pourquoi :** l'IA doit amplifier les compétences de Bruno, pas décider à sa place. Un devis engage l'atelier : son prix doit pouvoir être vérifié et expliqué.
 - **Ce qu'elle coûte :** un moteur de calcul à écrire et à tester, et un temps de contrôle humain à chaque étape.
@@ -46,7 +46,7 @@
 ## Mon usage de l'IA
 - **Outil :** Claude Code.
 - **Pour quoi faire :** import des lots #2, #7, #8 et #9 (commits et PR), mise en place de la CI complète, déploiement, rédaction de l'ADR-0002 et relevé des prix, pré-remplissage des faits de ce manifeste.
-- **Rédaction de ce manifeste :** les rubriques ci-dessus ont été mises en forme avec Claude Code, à partir de mon manifesto et de l'historique du projet.
+- **Rédaction de ce manifeste :** les rubriques ci-dessus ont été rédigées avec Claude Code, à partir de mon manifesto et de l'historique du projet.
 - **Ce que j'ai vérifié moi-même :** j'ai arbitré le traitement des deux erreurs de lint dans la CI. Je reste responsable de la vérification, de la qualité et de la pertinence des résultats obtenus.
 
 ### Mon manifesto d’usage de l’intelligence artificielle
