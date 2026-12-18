@@ -150,7 +150,7 @@ Chaque décision compare plusieurs options sur le coût, la robustesse et la per
 | [ADR-0002](docs/adr/0002-architecture.md) · Architecture | Stéphane | Une seule application sur Vercel, avec une base Turso : un seul déploiement à maintenir |
 | [ADR-0003](docs/adr/0003-modeles-d-ia-et-garde-fous.md) · IA et garde-fous | Chantal | Gemini lit le relevé, Groq secourt le texte, et les montants restent hors de l'IA |
 | [ADR-0004](docs/adr/0004-calcul-deterministe-et-generation-du-pdf.md) · Calcul et PDF | Maeva | Calculer en centimes entiers et produire le PDF depuis la fiche validée |
-| ADR-0005 · Trajet et e-mails | Ludovic | En cours de rédaction ([ticket #15](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/issues/15)) |
+| [ADR-0005](docs/adr/0005-calcul-du-trajet-et-envoi-des-e-mails.md) · Trajet et e-mails | Ludovic | BAN et OSRM pour la démo, saisie manuelle en secours et SMTP redirigé ; migration de l'URL BAN à réaliser |
 | [ADR-0006](docs/adr/0006-authentification-et-integration-continue.md) · Accès et CI | Harrold | Une authentification sans abonnement et une CI qui bloque les secrets |
 
 ## Lancer en local
@@ -213,12 +213,12 @@ Cliquer sur « Nouveau relevé » et saisir le client fictif des notes, une fen�
 
 | Membre | Rôle | Lots et tickets | PR |
 |---|---|---|---|
-| **Steve Landry NONO** | Chef de projet, PO | Cadrage, ADR-0001, README et livrables · [#1][i1] [#10][i10] [#11][i11] | [#27][p27] |
-| **Stephane DOMI** | Tech lead | Socle, interface, intégration et déploiement, ADR-0002 · [#2][i2] [#8][i8] [#9][i9] [#12][i12], import du lot [#7][i7] | [#19][p19] [#21][p21] [#25][p25] [#26][p26] [#29][p29] |
+| **Steve Landry NONO** | Chef de projet, PO | Cadrage, ADR-0001, README et livrables · [#1][i1] [#10][i10] [#11][i11] | [#27][p27] [#33][p33] |
+| **Stephane DOMI** | Tech lead | Socle, interface, intégration et déploiement, ADR-0002 · [#2][i2] [#8][i8] [#9][i9] [#12][i12], import du lot [#7][i7] | [#19][p19] [#21][p21] [#25][p25] [#26][p26] [#29][p29] [#32][p32] |
 | **Maeva QUENUM** | Métier, calcul et business | Moteur de calcul, PDF, dossiers, dossier business, ADR-0004 · [#4][i4] [#14][i14] [#17][i17] | [#23][p23] [#24][p24] [#31][p31] |
 | **Chantal CAMARA** | IA et garde-fous | Relevé, import de tarifs, exploration Supabase, ADR-0003 · [#5][i5] [#13][i13] | [#20][p20] [#28][p28] |
 | **Harrold NWAGOUM WAMENE** | Sécurité et qualité | Authentification, accès, CI, ADR-0006 · [#3][i3] [#6][i6] [#16][i16] | [#18][p18] [#22][p22] [#30][p30] |
-| **Ludovic TUEKAM** | Parcours et API | Trajet, services du devis, API, ADR-0005 · [#7][i7] [#15][i15] | ADR-0005 en cours |
+| **Ludovic TUEKAM** | Parcours et API | Trajet, services du devis, API, ADR-0005 · [#7][i7] [#15][i15] | [#34][p34] |
 
 Le code du lot #7 a été importé par Stéphane, son auteur d'origine, car l'environnement de Ludovic n'avait pas accès à GitHub ([explication](https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/issues/7)).
 
@@ -226,7 +226,7 @@ Le code du lot #7 a été importé par Stéphane, son auteur d'origine, car l'en
 
 **Encadrement pédagogique :** nous remercions **Hakim HORAIRY**, notre encadreur pédagogique, pour son accompagnement.
 
-**Manifestes individuels :** [Steve](docs/manifestos/steve.md) · [Stéphane](docs/manifestos/stephane.md) · [Maeva](docs/manifestos/maeva.md) · [Chantal](docs/manifestos/chantal.md) · [Harrold](docs/manifestos/Harrold.md)
+**Manifestes individuels :** [Steve](docs/manifestos/steve.md) · [Stéphane](docs/manifestos/stephane.md) · [Maeva](docs/manifestos/maeva.md) · [Chantal](docs/manifestos/chantal.md) · [Harrold](docs/manifestos/Harrold.md) · [Ludovic](docs/manifestos/ludovic.md)
 
 ## Comment on a travaillé
 
@@ -260,6 +260,7 @@ La CI lance à chaque PR le contrôle anti-secrets, les tests, la vérification 
 | L'écran de connexion liste les profils pour la démo. | Retirer cette liste avant un usage réel |
 | Le temps gagné est une cible, pas une mesure. | Trois passages chronométrés, puis un essai chez Bruno |
 | Certaines règles de calcul et de TVA restent à valider. | Validation métier et fiscale avant production ([ADR-0004](docs/adr/0004-calcul-deterministe-et-generation-du-pdf.md)) |
+| L'ancienne URL de géocodage BAN peut être indisponible ; OSRM démo est sans garantie de service. | Migrer BAN vers la Géoplateforme, tester le trajet en démo ; saisir les minutes et kilomètres manuellement en cas d'échec ([ADR-0005](docs/adr/0005-calcul-du-trajet-et-envoi-des-e-mails.md)) |
 | ProDevis n'est pas connecté, faute d'accès API démontré. | Export simulé à étudier ([backlog V2](docs/backlog-v2.md)) |
 | Le graphe de connaissances et le RAG du kick-off ne sont pas inclus. | Piste pour la V2 |
 
@@ -317,3 +318,6 @@ La CI lance à chaque PR le contrôle anti-secrets, les tests, la vérification 
 [p29]: https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/29
 [p30]: https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/30
 [p31]: https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/31
+[p32]: https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/32
+[p33]: https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/33
+[p34]: https://github.com/Steve-Landry-NONO/copilote-ateliers-michel/pull/34
