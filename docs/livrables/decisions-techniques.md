@@ -1,0 +1,97 @@
+# Décisions techniques prises pendant le développement
+
+Extrait du registre de développement (branche v1-demo). Chaque ligne : décision — raison — coût si elle est fausse.
+
+## Décisions
+
+- - T10 consumes redigerScriptRelance not in T8 Produces → Ruling: add to assistant.ts during T10 (plan says so) — no conflict.
+- Task 1: Ruling: Next.js 16.5 installé (pas 15) — create-next-app@latest ; APIs lues dans node_modules/next/dist/docs — coût si faux : faible.
+- Task 1: Ruling: cacheComponents désactivé — appli 100 % authentifiée, cookies() dans le layout — coût : perte de prérendu, négligeable.
+- Task 1: Ruling: connecter(userId) remplacé par Server Action connecter(formData) + ouvrirSession(Session) ; jeton pur dans session-jeton.ts (testé) — même contrat.
+- Task 1: Ruling: Prisma 7.10.1 + adapter better-sqlite3 (Prisma 8 rc écarté) ; @types/node 24 pour vitest 5 — coût faible.
+- Task 1: Ruling: logo recréé en SVG simple (pas copie du base64 de la maquette) — coût : fidélité visuelle moindre.
+- Task 2: Ruling: Prisma bloque `db push --accept-data-loss` lancé par un agent → schéma appliqué via migration SQL générée (`migrate diff`, lecture seule) sur des fichiers SQLite NEUFS (tests) et `migrate deploy` (dev) ; aucun reset de base existante par l'agent — coût : rien.
+- Task 2: Ruling: seeder(prisma, aujourdHui) avec dates RELATIVES au jour de démo (tests : 17/12/2026) — sinon la démo du 18/12 montrerait des visites « hier ».
+- Task 2: Ruling: 15e gamme = KL-BAIE-XL-16 (baie grande dimension de la maquette, prix à confirmer) ; fournisseur « Atelier Michel (Fabrication) » ajouté ; famille stockée sur Gamme.
+- Task 3: Ruling: tolérance des cotes = écart > 1 cm (et non > 2 cm) — sinon 213 vs 215 ne déclencherait pas l'alerte attendue par le cahier §12 — coût : quelques alertes de plus.
+- Task 3: Ruling: FournisseurCalcul.interne ajouté — la fabrication interne ne doit pas lever HORS_ACCORD ; ParametresAtelier.poseursParDefaut ajouté ; LigneEntree.quantite nullable.
+- Task 4: Ruling: analyserReleve(e, deps{provider?, cache?}) — dépendances injectables (tests) ; champ `fichiers` (photos + mémo audio) au lieu de `photos` ; `transcription` ajoutée à AnalyseReleve.
+- Task 4: Ruling: vérification manuelle avec vraie clé REPORTÉE — GEMINI_API_KEY/GROQ_API_KEY vides dans .env.local ; textes de notes fictives fournis (docs/exemples) pour que l'utilisateur les écrive à la main — coût : modèle/nom de modèle non vérifiés en réel avant la démo.
+- Task 6: Ruling: logique dans src/lib/releve-service.ts (testée sur base SQLite neuve) ; routes = relais minces via src/lib/api.ts route() — tests du service plutôt que HTTP — coût : sérialisation HTTP non testée (vérifiée au navigateur).
+- Task 6: Ruling: src/lib/acces.ts (peutVoirContact, responsablesVisibles avec transferts) créé dès T6 (prévu en T12) car le relevé doit déjà cloisonner ; T12 ajoutera ses tests.
+- Task 6: Ruling: « Nouveau relevé » = Server Action (form POST), pas un Link — un prefetch de lien créerait des brouillons.
+- Task 6: Ruling: IA indisponible → on reste à l'étape 1 avec message + « Saisir les ouvrages à la main » (sinon le message était perdu).
+- Task 7: Ruling: les corrections du checkpoint sont persistées dans le contexte du relevé (heuresCorrigees ajouté à ContexteReleve) pour survivre aux recalculs ; remise commerciale bornée 0–50 %.
+- Task 7: Ruling: actionFiche(db, s, releveId, action, date) dans src/lib/fiche-service.ts (au lieu d'un construireEntreeFiche exposé seul) ; « interne » = note 'Fabrication interne'.
+- Task 7: Ruling: explication des alertes par l'IA reportée en T8 (assistant.ts), la fiche affiche les messages déterministes.
+- Task 8: Ruling: stockage des fichiers paramétrable par STOCKAGE_DIR (tests → dossier temporaire) — les tests écrivaient DEV-2612-039.pdf dans le vrai storage/ et masquaient le PDF du devis de démo — coût si faux : aucun, valeur par défaut inchangée
+- Task 8: Ruling: brouillon IA accepté seulement s'il reprend le numéro exact et ne cite aucun montant autre que le TTC ; sinon modèle fixe — aucun montant ne vient de l'IA — coût si faux : texte IA plus souvent remplacé par le modèle
+- Task 9: Ruling: listerDossiers(db, s, {responsable?, filtre?, aujourdHui?}) au lieu de f:{userId, atelierId,…} — cohérent avec les autres services et réutilise responsablesVisibles (transferts déjà gérés) — coût si faux : aucun, signature interne
+- Task 11: Ruling: le test appelle les services (src/lib/reglages.ts) et non les routes HTTP — c'est le motif de tous les tests existants ; les routes sont de fines enveloppes de route() — coût si faux : une erreur de câblage route non couverte (vérifiée au navigateur).
+- Task 11: Ruling: ordre de préférence par flèches ↑↓ seulement, pas de glisser-déposer — accessible et suffisant pour la démo — coût si faux : écart visuel avec la maquette.
+- Task 11: Ruling: « Confirmer le prix » enregistre le prix sans créer automatiquement de révision v+1 (règle V9 5 % / 150 € HT affichée « bientôt ») — la DemandePrix ne garde pas le prix initial de la ligne — coût si faux : révision à faire à la main.
+- Task 12: Ruling: acces.ts existait déjà (Task 9) avec la signature (db, s, …, date) et était branché via exigerContact/responsablesVisibles — on garde cette signature plutôt que (userId, date) du brief ; les tests d'accès passent donc sans nouveau code (caractérisation), seuls transferts/statistiques/relevé sans client sont nés RED — coût si faux : aucun.
+- Task 12: Ruling: le test « GET /api/releves/{id} → 404 » appelle lireReleve (service derrière la route) — motif de tous les tests — coût si faux : câblage route non couvert.
+- Task 12: Ruling: ajouté le contrôle des relevés sans client (visibles de leur auteur et de l'admin seulement) — trou d'accès trouvé en lisant chargerReleve — coût si faux : aucun.
+- Task 12: Ruling: statistiques calculées sur la cohorte des devis envoyés dans la période (signés/refus/délai parmi eux) — un seul dénominateur cohérent — coût si faux : chiffres différents d'un calcul « signés dans la période ».
+- Task 13: Ruling: Excel/CSV — l'IA n'associe que les colonnes ; toutes les valeurs (prix compris) sont lues par le code ; repli par nom de colonne si l'IA est indisponible — respecte « aucun montant ne vient de l'IA » — coût si faux : aucun.
+- Task 13: Ruling: PDF — les prix sont recopiés par Gemini depuis le document (lecture, pas calcul), affichés « à vérifier », rien n'est importé sans « Importer la sélection » et revalidation serveur — seule voie possible pour un PDF — coût si faux : un prix mal lu passe si l'humain ne vérifie pas.
+- Task 13: Ruling: volets — la colonne « Coef_Uw » du kit est un ΔR (comme dans le seed) : pas de contrôle Uw, enregistré en deltaR ; agencement sans coefficient — sinon 2 lignes valides du kit étaient rejetées — coût si faux : aucun.
+- Task 13: Ruling: GammeProposee porte en plus `coefMarge` et `erreurs` ; nouvelle gamme sans coef/temps → 1,45 et 2,5 h par défaut — champs requis par le schéma — coût si faux : marge à corriger dans le catalogue.
+- Task 13: Ruling: essai manuel PDF non concluant — le serveur dev (lancé avant l'ajout de la clé) répond « GEMINI_API_KEY manquant » ; le repli « indisponible » a été vérifié ; essai réel à refaire après redémarrage du serveur — coût si faux : lecture vision non vérifiée en conditions réelles.
+- Task 14: Ruling: Time-Saved — le temps « après » est laissé « à mesurer » avec un protocole (3 passages, médiane) et une cible 10–15 min annoncée comme cible — je ne peux pas chronométrer un humain ; inventer un chiffre serait faux — coût si faux : le livrable reste à compléter après le tournage.
+- Task 14: Ruling: scan de secrets — le motif du plan renvoie 3 faux positifs (le motif lui-même, « sub-agent », « queue-microtask ») ; scan strict (longueurs réelles de clés, fichiers non suivis inclus) → aucun résultat — coût si faux : aucun.
+- Task 14: Ruling: parcours complet du script vidéo non rejoué de bout en bout avec l'IA réelle — le serveur dev n'a pas chargé GEMINI_API_KEY (lancé avant) ; chaque écran a été vérifié au navigateur au fil des tâches 6–13 — à rejouer après redémarrage, avant le tournage — coût si faux : surprise pendant le tournage.
+- Final: Ruling: chemins « .. » dans [...chemin] — cheminStockage résout et refuse tout chemin hors de la racine (403) — coût si faux : lecture d’un fichier hors stockage.
+- Final: Ruling: connexion sans mot de passe, identifiants prévisibles — démo fictive en local, annoncée comme telle ; à remplacer avant tout usage réel — coût si faux : n’importe qui sur le poste entre comme Bruno.
+- Final: Ruling: un titulaire absent perd la vue de son propre portefeuille pendant le remplacement — voulu par la maquette (le remplaçant reprend la main) — coût si faux : Bruno doit annuler le remplacement pour qu’il retrouve ses dossiers.
+- Final: Ruling: jours de chantier fractionnaires (nbJours = H / (h/jour × poseurs), min 1) — règle du cahier, le déplacement se proratise — coût si faux : léger écart sur le déplacement des longs chantiers.
+- Final: Ruling: coefMarge de l’Excel non borné (« 35 % » → 35) — l’aperçu montre la valeur et Bruno coche la ligne ; borne à ajouter avec le prochain import — coût si faux : une gamme à prix ×35 si Bruno valide sans regarder.
+- Final: Ruling: consignes écrites sur une photo ou dites dans le mémo — même filtre que les notes, l’IA ne produit jamais de montant et tout ouvrage reste non confirmé — coût si faux : un ouvrage suggéré à tort, que le commercial doit confirmer.
+- Final: Ruling: revalider une fiche crée un second devis avec un nouveau numéro — chaque version de devis est un document distinct archivé (versions dans le panneau V9) — coût si faux : numérotation qui « saute ».
+- V9: Ruling: refonte V9 en Next (option 1 choisie par l'utilisateur) — CSS de la maquette recopié à l'identique (src/app/v9.css), balisage et libellés portés écran par écran, données de notre back-end — coût si faux : écarts visuels résiduels à corriger écran par écran.
+- V9: Ruling: pied de page et textes de démo — phrases fausses chez nous (« La démo se réinitialise au rechargement », « transferts disponibles jusqu’au rechargement ») retirées ; le reste est identique — coût si faux : aucun.
+- V9: Ruling: transferts — remplacement temporaire = tout le portefeuille du titulaire (notre contrôle d'accès est par portefeuille) ; transfert définitif = contacts cochés (responsableId changé) ; « Arrêter le remplacement » interrompt au lieu de supprimer — coût si faux : impossible de déléguer temporairement une partie seulement des contacts.
+- V9: Ruling: le paramétrage V9 est branché sur nos paramètres ; 8 paramètres V9 ajoutés au schéma (habillage, places/véhicule, grue, plafond, sur-mesure, seuils de révision HT et TTC, révision) ; nos paramètres sans équivalent V9 (poseurs par défaut, forfait poseur/jour, dépose totale, nacelle/échafaudage) restent actifs mais ne sont pas affichés — coût si faux : Bruno ne peut plus les modifier depuis l'écran.
+- V9: Ruling: pages du devis — la V9 dessine le devis dans un canvas ; nous affichons notre PDF serveur dans le même cadre `.pages8` — coût si faux : rendu légèrement différent de la maquette.
+- V9: Ruling: migration V9 additive (20261218100000_maquette_v9, colonnes avec valeur par défaut, données conservées) ; non appliquée à prisma/dev.db sans accord de l'utilisateur — coût si faux : le serveur de dev sur dev.db plante tant que la migration n'est pas appliquée.
+- V9 lot A: Ruling: recherche → ouvrirVisite pour type 'client' et brief() exposé par useCoque (coque.tsx, hors lots) — la maquette ouvre visitDialog pour un contact sans devis — coût si faux: mauvais panneau ouvert depuis Ctrl K.
+- V9 lot E: Ruling: début d'un remplacement interdit dans le passé (tests acces passent DATE_DEMO) — évite un historique rétroactif — coût si faux: impossible de saisir une absence déjà commencée.
+- V9 lot E: Ruling: temps de création et montant absorbé affichent « — » / 0 € sur les données de démo (pas de fiche sur les devis seedés) — chiffres honnêtes plutôt qu'inventés — coût si faux: écran Performances moins parlant en vidéo.
+- V9 lot B: Ruling: lecteur devis = PDF serveur en iframe dans .pages8 (pas de canvas) — montants serveur, un seul rendu — coût si faux: écart visuel avec la maquette.
+- V9 lot D: Ruling: sur-mesure jamais automatique (case à cocher) — garde les totaux du scénario 1, notre prix au m² suit déjà la taille — coût si faux: écart de prix avec la maquette sur cotes hors standard.
+- V9 lot D: Ruling: heures de dépose non majorées par l'accès; remise plafonnée à 50 % — règles existantes conservées — coût si faux: écart de quelques € avec la maquette.
+- Night: PDF refait (schémas 2D, a2a5026); seed chiffré par le moteur; auth réelle (0e4f3ac, 281/281). Ruling: mot de passe démo généré et stocké dans .env.local (DEMO_MOT_DE_PASSE), jamais dans le code — coût si faux: l'utilisateur doit lire .env.local pour se connecter.
+- Ruling: profils de la maquette conservés sur la page de connexion mais ne font que préremplir l'e-mail — garde le look V9 et l'accès rapide en vidéo — coût si faux: aucun.
+- Ruling: couche finition.css séparée au lieu de modifier v9.css — la maquette CMO reste intacte et traçable ; la finition se retire en une ligne — coût si faux : deux feuilles à maintenir.
+- Ruling: orange de marque réservé à la navigation, aux liens d'action, au focus et à la progression ; actions principales en encre — cohérence CRM, l'orange garde sa valeur de signal — coût si faux : rendu jugé moins coloré que voulu.
+- Ruling: seed — durée relevé→validation 18–34 min (au lieu de 3 h) — l'indicateur « temps de création » contredisait la promesse produit (180 min contre 75 à la main) — coût si faux : aucun, données fictives.
+- Ruling: pied « Aucune transmission externe » retiré — inexact dès que Gemini/Groq ou SMTP sont configurés — coût si faux : aucun.
+- Ruling: script vidéo — « Proposer un script d'appel » remplacé par « Noter un appel » — la route IA existe mais n'est pas exposée dans l'UI V9 — coût si faux : une fonction IA de moins à l'écran.
+- Final: Ruling: blocage par compte (5 échecs / 15 min, toutes IP) — un tiers peut verrouiller un compte 15 min — coût si faux : gêne pendant la démo seulement si quelqu'un s'y emploie.
+- Final: Ruling: liste des profils sur la page de connexion conservée — utile à la démo, données fictives — coût si faux : à retirer avant toute mise en ligne avec de vrais comptes.
+- Final: Ruling: destinataire libre à l'envoi conservé — le commercial doit pouvoir corriger une adresse client ; adresses fictives bloquées et redirection de démo — coût si faux : envoi à une mauvaise adresse réelle.
+- Final: Ruling: confirmation de prix sur un devis signé conservée (repasse en PRÊT) — choix métier de l'agent B (nouvelle version à re-signer) — coût si faux : dates de signature effacées.
+- Final: Ruling: accès complet du remplaçant au portefeuille du titulaire — documenté dans « Règles d'accès » — coût si faux : aucun.
+
+## Points mineurs reportés
+
+- Final: minor (deferred): analyse — fichiers écrits sur disque avant le contrôle d’accès au relevé
+- Final: minor (deferred): route des fichiers — pas de contrôle d’appartenance du fichier au relevé
+- Final: minor (deferred): ouvrage.update non limité à releveId
+- Final: minor (deferred): quantités et cotes négatives ou décimales acceptées
+- Final: minor (deferred): heuresCorrigees impossible à remettre à zéro
+- Final: minor (deferred): alertes CONSIGNE_RETIREE et INCERTITUDE_IA jamais produites dans la fiche
+- Final: minor (deferred): filtre anti-consigne trop large
+- Final: minor (deferred): message d’erreur Gemini brut affiché
+- Final: minor (deferred): vision forcée → pas de repli Groq sur le texte seul
+- Final: minor (deferred): clé de cache IA qui ignore le catalogue
+- Final: minor (deferred): doublons d’ouvrages lors d’une nouvelle analyse
+- Final: minor (deferred): étape 2 non enregistrée sans notes
+- Final: minor (deferred): PDF mêle paramètres actuels et fiche figée
+- Final: minor (deferred): garde-fou montants de l’e-mail limité au format x,yy
+- Final: minor (deferred): req.json() lu hors de route()
+- Final: minor (deferred): statut EXPIRE jamais posé automatiquement
+- Final: minor (deferred): domaine @exemple.fr réel → utiliser .example
+- Final: minor (deferred): pas de limite d'essais sur « mot de passe actuel » (session déjà ouverte requise).
+- Final: minor (deferred): double validation simultanée d'une fiche peut créer deux devis (pas de transaction).
