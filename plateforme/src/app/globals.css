@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-accent: #F27C00;
+  --color-accent-soft: #FFF1E3;
+  --color-encre: #222221;
+  --color-gris: #6B6B6A;
+  --color-ligne: #E7E5E1;
+  --color-fond: #F7F6F3;
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-encre);
+}

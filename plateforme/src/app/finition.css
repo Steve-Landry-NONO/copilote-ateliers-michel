@@ -1,0 +1,232 @@
+/*
+ * Finition — couche de design system posée au-dessus de la maquette V9 (v9.css reste intact).
+ * Principe : l'encre structure, l'orange de la marque signale (navigation active, liens, focus, progression),
+ * les couleurs sémantiques qualifient un état. Pas de soulignement, pas de filet sous les titres :
+ * la hiérarchie vient de l'espacement, du poids et des surfaces.
+ */
+:root {
+  --encre: #1c1d1f;
+  --encre-2: #3a3c40;
+  --texte-2: #5b5f66;
+  --texte-3: #868a91;
+  --fond: #f5f4f1;
+  --surface: #ffffff;
+  --surface-2: #f8f7f4;
+  --filet: #e9e6e0;
+  --filet-doux: #f1eee9;
+
+  --marque: #e8590c;
+  --marque-fort: #b8440a;
+  --marque-doux: #fff1e7;
+  --marque-ligne: #fbd3b8;
+
+  --succes: #067647;   --succes-doux: #e6f5ed;
+  --info: #1d4ed8;     --info-doux: #e9effd;
+  --alerte: #9a5b00;   --alerte-doux: #fdf2dc;
+  --danger: #b42318;   --danger-doux: #fdeceb;
+  --neutre: #475467;   --neutre-doux: #f0f1f3;
+
+  --ombre-1: 0 1px 2px rgba(16, 24, 40, .04);
+  --ombre-2: 0 6px 20px -8px rgba(16, 24, 40, .14);
+}
+
+html body {
+  --line: var(--filet);
+  --muted: var(--texte-2);
+  color: var(--encre);
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Typographie ---------- */
+html body h1 { font-size: clamp(26px, 2.2vw, 34px); letter-spacing: -.9px; line-height: 1.15; font-weight: 700; }
+html body h2 { font-size: 18px; letter-spacing: -.35px; font-weight: 700; }
+html body h3 { font-size: 15px; letter-spacing: -.2px; }
+html body p { color: var(--texte-2); }
+html body small { color: var(--texte-3); }
+html body .eyebrow, html body nav b { color: var(--texte-3); letter-spacing: 1.2px; font-size: 10.5px; }
+html body :is(b, strong, .tabular, td, .bill, .stats, .ticket6, .line6) { font-variant-numeric: tabular-nums; }
+html body .stats strong { font-size: 28px; letter-spacing: -1px; color: var(--encre); }
+
+/* ---------- Liens : couleur et poids, jamais soulignés ---------- */
+html body .link,
+html body a,
+html body .comm8 a { text-decoration: none; color: var(--marque-fort); font-weight: 700; }
+html body .link { padding: 6px 0; display: inline-flex; align-items: center; gap: 6px; }
+html body .link:hover, html body a:hover { color: var(--marque); text-decoration: none; }
+html body .name8:hover { text-decoration: none; color: var(--marque-fort); }
+
+/* ---------- Sections : espacement plutôt que filets ---------- */
+html body .part { border-top: 0; margin-top: 24px; padding-top: 0; }
+html body .breakdown .between { border-bottom: 0; padding: 7px 0; }
+html body .breakdown .between + .between { border-top: 1px dashed var(--filet-doux); }
+html body .user { border-top: 0; background: var(--surface-2); border-radius: 12px; padding: 12px 10px; margin-top: auto; }
+
+/* ---------- Surfaces ---------- */
+html body .card { border-color: var(--filet); box-shadow: var(--ombre-1); border-radius: 14px; }
+html body .pale, html body .comm8, html body .preview { background: var(--surface-2); }
+html body .note { background: var(--marque-doux); color: #8a3a06; border: 1px solid var(--marque-ligne); }
+html body header { border-bottom-color: var(--filet); background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.4) blur(8px); }
+html body aside { border-right-color: var(--filet); }
+html body .row, html body .line6 { border-top-color: var(--filet-doux); }
+html body .visit { border-bottom-color: var(--filet-doux); }
+html body .row:hover, html body .line6:hover, html body .visit:hover { background: var(--surface-2); }
+
+/* ---------- Navigation : marqueur de marque sur l'élément actif ---------- */
+html body nav button { color: var(--texte-2); position: relative; }
+html body nav button.active { background: var(--marque-doux); color: var(--marque-fort); font-weight: 700; }
+html body nav button.active svg { color: var(--marque); }
+html body nav button.active::before { content: ''; position: absolute; left: -15px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--marque); }
+html body nav button:hover:not(.active) { background: var(--surface-2); color: var(--encre); }
+html body .badge { background: var(--marque); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 7px; border-radius: 10px; }
+
+/* ---------- Boutons ---------- */
+html body .action { background: var(--encre); border-color: var(--encre); border-radius: 10px; box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, var(--ombre-1); transition: background .15s, border-color .15s, box-shadow .15s; }
+html body .action:hover { background: var(--encre-2); border-color: var(--encre-2); }
+html body .action.outline, html body .tools7 .outline { background: var(--surface); color: var(--encre); border: 1px solid #dcd8d1; }
+html body .action.outline:hover, html body .outline:hover { background: var(--surface-2); border-color: #c9c4bb; color: var(--encre); }
+html body .hero .action { background: var(--marque); border-color: var(--marque); color: #fff; }
+html body .hero .action:hover { background: #d24f09; color: #fff; }
+
+/* ---------- Onglets et étapes ---------- */
+html body .tabs button { color: var(--texte-2); border-radius: 8px; }
+html body .tabs button:hover:not(.chosen) { background: var(--surface); color: var(--encre); }
+html body .tabs .chosen, html body .scope6 .tabs .chosen { background: var(--encre); color: #fff; }
+html body .steps { gap: 6px; }
+html body .steps button { border: 1px solid var(--filet); border-radius: 10px; background: var(--surface); padding: 10px 8px; color: var(--texte-3); }
+html body .steps .live { border-color: var(--encre); background: var(--encre); color: #fff; }
+html body .steps em { color: var(--marque); }
+html body .steps .live em { color: #ffb27d; }
+
+/* ---------- Pastilles d'état : palette sémantique ---------- */
+html body .tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent); }
+html body .t0 { background: var(--marque-doux); color: var(--marque-fort); }
+html body .t1, html body .t5 { background: var(--info-doux); color: var(--info); }
+html body .t2 { background: var(--succes-doux); color: var(--succes); }
+html body .t3, html body .demo { background: var(--neutre-doux); color: var(--neutre); }
+html body .t4, html body .danger { background: var(--danger-doux); color: var(--danger); }
+html body .price { background: var(--alerte-doux); color: var(--alerte); }
+html body .ok, html body .down8 { color: var(--succes); }
+html body .up8, html body .late8 { color: var(--danger); }
+
+/* ---------- Pipeline (Kanban) : pastille de couleur plutôt que filet ---------- */
+html body .board6 section { border-top: 0; background: #efede8; }
+html body .board6 section > .between b::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--info); vertical-align: 1px; }
+html body .board6 section:nth-child(n+4) > .between b::before { background: var(--marque); }
+html body .board6 section:nth-child(7) > .between b::before { background: var(--succes); }
+html body .board6 section > p { font-weight: 700; color: var(--encre); margin-top: 2px; }
+html body .ticket6 { box-shadow: var(--ombre-1); border: 1px solid var(--filet-doux); }
+html body .ticket6:hover { background: var(--surface); border-color: var(--marque-ligne); box-shadow: var(--ombre-2); }
+
+/* ---------- Agenda ---------- */
+html body .week8 .today8 { outline: 2px solid var(--marque); background: var(--marque-doux); }
+
+/* ---------- Graphiques ---------- */
+html body .bargraph { background: var(--filet-doux); }
+html body .bargraph > div { background: var(--marque); }
+
+/* ---------- Formulaires et focus ---------- */
+html body :is(input, select, textarea) { border-color: #dcd8d1; transition: border-color .15s, box-shadow .15s; }
+html body :is(input, select, textarea):focus { outline: none; border-color: var(--marque); box-shadow: 0 0 0 3px var(--marque-doux); }
+html body button:focus-visible, html body a:focus-visible { outline: 2px solid var(--marque); outline-offset: 2px; }
+html body .check input { accent-color: var(--marque); }
+
+/* ---------- Fenêtres ---------- */
+html body dialog { box-shadow: 0 24px 64px -16px rgba(16, 24, 40, .35); }
+html body .reader8[open] { margin: auto; inset: 0; }
+html body .toast { background: var(--encre); box-shadow: var(--ombre-2); font-weight: 700; }
+
+/* ---------- Connexion ---------- */
+html body .login8 .who8 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 20px; }
+html body .login8 .who8 .visit { margin: 0; padding: 10px 12px; gap: 10px; border: 1px solid var(--filet); border-radius: 12px; }
+html body .login8 .who8 .visit > svg { display: none; }
+html body .login8 .who8 .visit small { margin: 0; font-size: 12px; }
+html body .login8 .who8 .avatar { width: 32px; height: 32px; font-size: 12px; background: var(--neutre-doux); color: var(--encre); }
+html body .login8 .who8 .chosen { border-color: var(--marque); background: var(--marque-doux); box-shadow: 0 0 0 3px var(--marque-doux); }
+html body .login8 .who8 .chosen .avatar { background: var(--marque); color: #fff; }
+html body .login8 label { margin-top: 14px; }
+html body .login8 .action { margin-top: 20px; }
+html body .login8 > small { text-align: center; margin-top: 16px; }
+
+/* ---------- Chargement ---------- */
+@keyframes finition-pulse { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+html body .chargement8 { display: grid; gap: 12px; padding: 8px 0; }
+html body .chargement8 i { display: block; height: 14px; border-radius: 6px; background: var(--filet-doux); animation: finition-pulse 1.2s ease-in-out infinite; }
+html body .chargement8 i:nth-child(1) { width: 55%; height: 22px; }
+html body .chargement8 i:nth-child(3) { width: 80%; }
+html body .chargement8 i:nth-child(4) { height: 90px; border-radius: 12px; }
+html body .board6 section > p.vide8 { font-weight: 400; color: var(--texte-3); font-size: 13px; }
+html body .board6 .between .tag { background: var(--surface); color: var(--texte-2); box-shadow: none; }
+html body .board6 .between .tag::before { display: none; }
+
+/* Coordonnées : lisibles comme des données, pas comme des boutons */
+html body .comm8 { gap: 8px; border: 1px solid var(--filet-doux); }
+html body .comm8 a { color: var(--encre); font-weight: 600; }
+html body .comm8 a:hover { color: var(--marque-fort); }
+/* Références fournisseur dans le panneau : texte secondaire, l'action reste discrète */
+html body .drawer8 .part > .link { color: var(--texte-2); font-weight: 600; font-size: 13px; padding: 2px 0 0; }
+html body .drawer8 .part > .link:hover { color: var(--marque-fort); }
+html body .drawer8 .pills + h3 { margin-top: 10px; }
+html body .drawer8 > b:first-of-type { color: var(--texte-2); font-weight: 600; }
+html body dialog h2 button:focus-visible { outline: none; background: var(--surface-2); border-radius: 8px; }
+html body .card p + .pills { margin-top: 14px; }
+html body :not(.grid) > .card + .card { margin-top: 12px; }
+
+/* Détails repliables (Performances) : ligne libellé / valeur avec chevron */
+html body details.part { border-top: 1px solid var(--filet-doux); margin-top: 0; padding: 12px 0; }
+html body details.part:first-of-type { border-top: 0; margin-top: 8px; }
+html body details summary { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+html body details summary::-webkit-details-marker { display: none; }
+html body details summary span { flex: 1; color: var(--texte-2); }
+html body details summary::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid var(--texte-3); border-bottom: 1.5px solid var(--texte-3); transform: rotate(45deg); transition: transform .15s; margin: -3px 4px 0 6px; }
+html body details[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+html body details summary + p { font-size: 13px; margin-top: 6px; }
+
+/* Fournisseurs : liste ordonnable compacte */
+html body h3.part { font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--texte-3); margin: 26px 0 8px; }
+html body .rank8 { margin: 6px 0; padding: 6px 8px 6px 14px; background: var(--surface); border: 1px solid var(--filet); border-radius: 10px; }
+html body .rank8:hover { border-color: #d6d1c8; }
+html body .rank8 .link { color: var(--encre); font-weight: 600; }
+html body h3.part + .rank8 .link::after, html body h3.part + div > .rank8:first-child .link::after { content: 'Par défaut'; margin-left: 10px; font-size: 11px; font-weight: 700; color: var(--marque-fort); background: var(--marque-doux); padding: 2px 8px; border-radius: 999px; }
+html body .rank8 .action { min-height: 32px; padding: 4px 10px; border-radius: 8px; box-shadow: none; }
+html body .rank8 > div { display: flex; gap: 6px; }
+
+/* Paires libellé / valeur : respiration régulière, libellé en secondaire */
+html body .between:has(> span:first-child + b:last-child) { padding: 6px 0; margin: 0; }
+html body .between:has(> span:first-child + b:last-child) > span { color: var(--texte-2); }
+html body .between + .pills { margin-top: 16px; }
+html body .card h2 + p { margin-bottom: 8px; }
+html body .card .between > h2 + .tag, html body .card h2 + small { margin-top: 0; }
+html body .card :is(p, small) + .action { margin-top: 14px; }
+html body .card form > .action:last-child { margin-top: 18px; }
+@media (max-width: 680px) { html body .login8 .who8 { grid-template-columns: minmax(0, 1fr); } }
+html body .login8 .who8 .visit { flex-direction: column; text-align: center; padding: 14px 8px 12px; gap: 8px; }
+html body .login8 .who8 .visit .grow { width: 100%; }
+html body .login8 .who8 .avatar { width: 38px; height: 38px; font-size: 14px; }
+
+/* Import de tarif */
+html body .import8 { display: grid; gap: 14px; }
+html body .import8-choix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 16px; align-items: end; }
+html body .import8-choix .action { min-height: 44px; }
+html body .import8 .note, html body .import8 .reject8 { margin: 0; }
+html body .import8-table { overflow-x: auto; margin: -4px -4px 0; }
+html body .import8-table table { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 13px; }
+html body .import8-table th { text-align: left; font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--texte-3); font-weight: 700; padding: 8px 6px; }
+html body .import8-table td { padding: 8px 6px; border-top: 1px solid var(--filet-doux); vertical-align: top; }
+html body .import8-table td input:not([type=checkbox]), html body .import8-table td select { margin: 0; padding: 7px 8px; min-height: 0; }
+html body .import8-table .n8 { width: 76px; text-align: right; }
+html body .import8-table tr.invalide8 td { background: var(--danger-doux); }
+html body .import8-fin { margin-top: 16px; align-items: center; }
+@media (max-width: 760px) { html body .import8-choix { grid-template-columns: minmax(0, 1fr); } }
+
+/* Navigation : squelette d'écran affiché dès le clic, onglet en attente de réponse */
+html body .page8-chargement { display: grid; gap: 18px; padding-top: 6px; }
+html body .page8-tuiles > .card + .card { margin-top: 0; }
+html body .page8-tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+html body .page8-chargement > .chargement8:first-child i:nth-child(1) { width: 34%; height: 34px; }
+html body .page8-chargement > .chargement8:first-child i:nth-child(2) { width: 46%; }
+html body .attente8 { cursor: progress; }
+html body .tabs .attente8:not(.chosen) { background: var(--marque-doux); color: var(--marque-fort); }
+html body .action.attente8 { opacity: .7; }
+@media (max-width: 740px) { html body .page8-tuiles { grid-template-columns: 1fr 1fr; } }
